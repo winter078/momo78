@@ -471,6 +471,13 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 #site-skin-host .block-group.closed .link-card:nth-child(3) { margin-top: -4px; transform: translate(10px, 0); z-index: 1; }
 #site-skin-host .block-group.closed .link-card:nth-child(n+4) { display: none; }
 
+/* 窄屏：堆叠尾巴收薄、错位收小，避免小屏上两层边显得突兀；宽屏维持上面全局厚度 */
+@media (max-width: 860px) {
+  #site-skin-host .block-group.closed .link-card:nth-child(n+2) { height: 7px; }
+  #site-skin-host .block-group.closed .link-card:nth-child(2) { margin-top: -2px; transform: translate(3px, 0); }
+  #site-skin-host .block-group.closed .link-card:nth-child(3) { margin-top: -2px; transform: translate(6px, 0); }
+}
+
 /* 组标题：纯文字行 + 展开/收起箭头，不套卡片圆角背景 */
 .block-heading {
   display: flex; align-items: center; justify-content: center; gap: 8px;

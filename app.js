@@ -965,7 +965,7 @@
         container.appendChild(buildHeading(b));
         groupWrap = document.createElement("div");
         groupWrap.className = "block-group";
-        if (b.defaultCollapsed) groupWrap.style.display = "none";
+        if (b.defaultCollapsed) groupWrap.classList.add("closed");
         container.appendChild(groupWrap);
       } else {
         var target = groupWrap || container;
@@ -1009,8 +1009,8 @@
     pill.addEventListener("click", function () {
       var wrap = pill.nextElementSibling;
       if (!wrap) return;
-      var closed = wrap.style.display === "none";
-      wrap.style.display = closed ? "" : "none";
+      var closed = wrap.classList.contains("closed");
+      wrap.classList.toggle("closed", !closed);
       setClosed(!closed);
     });
     return pill;

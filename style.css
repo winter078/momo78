@@ -44,6 +44,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { min-height: 100%; }
+html { background: #16181b; }
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
@@ -590,7 +591,7 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 /* ---------- 开屏启动页 ---------- */
 #mz-splash {
   position: fixed; inset: 0; z-index: 2147483000;
-  overflow: hidden; background: #16181b;
+  overflow: hidden; background: #121a26;
   transition: opacity .32s ease;
 }
 #mz-splash.mz-splash-out { opacity: 0; pointer-events: none; }

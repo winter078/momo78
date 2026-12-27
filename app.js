@@ -16,14 +16,6 @@
     { id: "sky",    name: "晴空蓝", scope: "site", bg: "#dbe9f6", card: "#eef4fb", field: "#d6e6f5", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
     { id: "minty",  name: "青粉",   scope: "site", thumb: "linear-gradient(160deg,#b8ecec 0%,#f3d9e6 100%)", bg: "#d7f2f1", card: "#e6f4f2", field: "#e8f0f2", cardText: "#1f3a3a", btn: "#2eb8b8", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
     { id: "stone",  name: "暖灰",   scope: "both", bg: "#e7e4df", card: "#f2f0ec", field: "#ddd8d0", cardText: "#2a2823", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
-    { id: "white",  name: "纯白",   scope: "site", bg: "#ffffff", card: "#f2f3f5", field: "#e8eaee", cardText: "#1c1d20", btn: "#007aff", btnText: "#ffffff", bar: "rgba(20,20,20,0.08)" },
-    { id: "black",  name: "纯黑",   scope: "site", bg: "#000000", card: "#1c1c1e", field: "#2c2c2e", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", bar: "rgba(255,255,255,0.16)" },
-    { id: "sunset", name: "落日橙", scope: "site", thumb: "linear-gradient(160deg,#ffd23f 0%,#ff8a3d 100%)", bg: "#ffb020", card: "#ffc95e", field: "#ffe1a8", cardText: "#3a2600", btn: "#ffffff", btnText: "#ff8a3d", bar: "rgba(255,255,255,0.92)" },
-    { id: "ocean",  name: "深海蓝", scope: "site", thumb: "linear-gradient(160deg,#1e3a8a 0%,#38bdf8 100%)", bg: "#2b4d9e", card: "#3a5dae", field: "#4a6fb5", cardText: "#ffffff", btn: "#ffffff", btnText: "#1e3a8a", bar: "rgba(255,255,255,0.85)" },
-    { id: "mint",   name: "薄荷绿", scope: "site", bg: "#dff0e6", card: "#eef7f1", field: "#d3ecdc", cardText: "#1f3a28", btn: "#2ea866", btnText: "#ffffff", bar: "rgba(255,255,255,0.92)" },
-    { id: "coral",  name: "珊瑚红", scope: "site", thumb: "linear-gradient(160deg,#ff9a62 0%,#f2607a 100%)", bg: "#ff9a70", card: "#ffab85", field: "#ffc2b0", cardText: "#4a1f16", btn: "#ffffff", btnText: "#f2607a", bar: "rgba(255,255,255,0.92)" },
-    { id: "lilac",  name: "紫粉",   scope: "site", thumb: "linear-gradient(160deg,#c9a7e8 0%,#e8b7d6 100%)", bg: "#d8bde8", card: "#e2cdea", field: "#ecd9ec", cardText: "#331f3a", btn: "#ffffff", btnText: "#8a4fb0", bar: "rgba(255,255,255,0.92)" },
-    { id: "teal",   name: "青碧",   scope: "site", thumb: "linear-gradient(160deg,#38c6d9 0%,#2ea8c4 100%)", bg: "#4ec3d4", card: "#63ccda", field: "#7fd2de", cardText: "#062a30", btn: "#ffffff", btnText: "#1f8aa0", bar: "rgba(255,255,255,0.9)" },
   ];
 
   function loadState() {
@@ -71,8 +63,8 @@
   // 内置预设的颜色以最新预设为准，校正旧草稿里存下的旧色；自定义(custom)不动
   [state.themeStudio, state.themeSite].forEach(function (th, i) {
     var p = THEMES.find(function (x) { return x.id === th.preset; });
-    // 后台皮肤不提供仅主页模板，旧草稿若命中则回退深灰
-    if (i === 0 && p && p.scope === "site") {
+    // 模板已被删除，或后台皮肤命中仅主页模板，旧草稿一律回退深灰
+    if (!p || (i === 0 && p.scope === "site")) {
       th.preset = "ink";
       p = THEMES.find(function (x) { return x.id === "ink"; });
     }

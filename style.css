@@ -294,7 +294,7 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
   border-radius: 30px;
   padding: 28px 18px 22px;
   display: flex; flex-direction: column; gap: 20px;
-  min-height: 600px;
+  min-height: 720px;
 }
 
 /* 资料区 */

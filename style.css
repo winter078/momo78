@@ -257,13 +257,14 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
   gap: 12px; margin-bottom: 18px;
 }
 .theme-chip {
-  height: 128px; border-radius: 16px; border: 1px solid var(--border);
-  cursor: pointer; padding: 12px; display: flex; flex-direction: column; gap: 10px;
-  justify-content: center;
+  aspect-ratio: 3 / 4; border-radius: 22px; border: 1px solid var(--border);
+  cursor: pointer; padding: 14px 12px; display: flex; flex-direction: column; gap: 10px;
+  justify-content: center; align-items: center;
 }
 .theme-chip.active { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
-.theme-chip .bar { height: 14px; border-radius: 8px; }
-.theme-chip .bar.short { width: 72%; }
+.theme-chip .avatar { width: 24px; height: 24px; border-radius: 50%; opacity: .9; }
+.theme-chip .bar { height: 11px; border-radius: 7px; width: 100%; }
+.theme-chip .bar.title { width: 52%; height: 10px; opacity: .8; }
 
 .theme-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .custom-hint { margin: 2px 0 14px; font-size: 13px; color: var(--text-secondary); }

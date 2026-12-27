@@ -81,21 +81,16 @@ body {
 /* ============ 编辑台：左右分栏 ============ */
 .studio {
   display: grid;
-  grid-template-columns: minmax(360px, 580px) minmax(320px, 420px);
-  justify-content: space-between;
-  gap: 36px;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: max(20px, env(safe-area-inset-top)) 24px 40px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+  gap: 0;
   min-height: 100vh;
-  align-items: start;
+  align-items: stretch;
   color: var(--studio-text-primary);
   background: var(--studio-bg-base);
-  min-height: 100vh;
 }
 .studio .editor, .studio .preview { background: transparent; }
 .studio .topnav { background: transparent; }
-.studio .preview { background: transparent; }
+.studio .preview { background: var(--studio-bg-surface); border-left: 1px solid var(--border); }
 
 /* 顶部导航 */
 .topnav {
@@ -103,7 +98,7 @@ body {
   display: flex;
   align-items: center;
   gap: 20px;
-  padding: 6px 0 2px;
+  padding: 14px 32px 10px;
 }
 .topnav-brand {
   font-size: 22px; font-weight: 800; color: var(--btn-bg);
@@ -139,7 +134,7 @@ body {
 .ghost-btn.wide { width: 100%; }
 
 /* ---------- 左栏编辑器 ---------- */
-.editor { display: flex; flex-direction: column; gap: 16px; }
+.editor { display: flex; flex-direction: column; gap: 16px; padding: 8px 32px 40px; }
 
 .panel {
   background: var(--bg-surface);
@@ -284,7 +279,7 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
 
 /* ---------- 右栏手机预览 ---------- */
-.preview { display: flex; justify-content: center; position: sticky; top: 24px; }
+.preview { display: flex; justify-content: center; align-items: flex-start; padding: 32px 24px; position: sticky; top: 0; min-height: 100vh; }
 
 .phone {
   width: 390px; max-width: 100%;
@@ -366,7 +361,9 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 /* ---------- 移动端：单列，预览在上 ---------- */
 @media (max-width: 860px) {
   .studio { grid-template-columns: 1fr; }
-  .preview { position: static; order: -1; }
+  .preview { position: static; order: -1; background: transparent; border-left: none; padding: 24px 16px; min-height: auto; }
+  .editor { padding: 8px 16px 40px; }
+  .topnav { padding: 14px 16px 10px; }
   .phone { width: 100%; }
 }
 

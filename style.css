@@ -188,6 +188,9 @@ body {
 
 .link-edit-top { display: flex; align-items: center; gap: 12px; }
 .drag-handle { color: var(--text-muted); cursor: grab; font-size: 18px; flex-shrink: 0; }
+.drag-handle:active { cursor: grabbing; }
+.link-card-edit.dragging { opacity: 0.5; }
+.link-card-edit.drop-target { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
 .link-edit-fields { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
 /* 开关 */

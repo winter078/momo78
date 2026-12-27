@@ -131,6 +131,33 @@
   var svBio = document.getElementById("sv-bio");
   var svLinks = document.getElementById("sv-links");
 
+  // 分栏拖拽条：按住左右拖动，调整左栏宽度
+  var splitter = document.getElementById("splitter");
+  var studioEl = document.getElementById("studio-view");
+  if (splitter && studioEl) {
+    var draggingSplit = false;
+    var MIN_LEFT = 320, MIN_RIGHT = 340;
+    splitter.addEventListener("mousedown", function (e) {
+      draggingSplit = true;
+      splitter.classList.add("active");
+      document.body.style.cursor = "col-resize";
+      e.preventDefault();
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!draggingSplit) return;
+      var rect = studioEl.getBoundingClientRect();
+      var w = e.clientX - rect.left;
+      w = Math.max(MIN_LEFT, Math.min(rect.width - MIN_RIGHT, w));
+      studioEl.style.setProperty("--editor-w", w + "px");
+    });
+    window.addEventListener("mouseup", function () {
+      if (!draggingSplit) return;
+      draggingSplit = false;
+      splitter.classList.remove("active");
+      document.body.style.cursor = "";
+    });
+  }
+
   edName.value = state.profile.name;
   edBio.value = state.profile.bio;
 

@@ -196,6 +196,9 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 }
 .link-card-edit + .link-card-edit { margin-top: 12px; }
 
+/* 链接列表本身只是纵向容器，不套大面板，让每条模块卡片各自成块 */
+#link-list { background: transparent; border: none; box-shadow: none; padding: 0; }
+
 .link-edit-top { display: flex; align-items: center; gap: 12px; }
 .link-card-edit { cursor: grab; }
 .link-card-edit:active { cursor: grabbing; }

@@ -491,7 +491,7 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
   -webkit-appearance: none; appearance: none;
 }
 .block-heading.is-parent .block-heading-title {
-  font-size: 17px; font-weight: 700; letter-spacing: 0.2px;
+  font-size: 19px; font-weight: 700; letter-spacing: 0.2px;
 }
 .block-heading.is-parent:disabled { color: var(--site-text-primary); opacity: 1; }
 

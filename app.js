@@ -290,6 +290,7 @@
   });
 
   // ---------- 后台块卡片渲染 ----------
+  var dragIndex = -1;
   function renderEditor() {
     linkList.innerHTML = "";
     // 没有块时不显示空卡片槽，只留一句淡提示
@@ -307,6 +308,32 @@
       var handle = document.createElement("span");
       handle.className = "drag-handle";
       handle.textContent = "⠿";
+      handle.draggable = true;
+      handle.addEventListener("dragstart", function (e) {
+        dragIndex = i;
+        card.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", String(i));
+      });
+      handle.addEventListener("dragend", function () {
+        card.classList.remove("dragging");
+      });
+      card.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        card.classList.add("drop-target");
+      });
+      card.addEventListener("dragleave", function () { card.classList.remove("drop-target"); });
+      card.addEventListener("drop", function (e) {
+        e.preventDefault();
+        card.classList.remove("drop-target");
+        var from = parseInt(e.dataTransfer.getData("text/plain"), 10);
+        if (isNaN(from) || from === i) return;
+        var moved = state.links.splice(from, 1)[0];
+        var insertAt = from < i ? i - 1 : i;
+        state.links.splice(insertAt, 0, moved);
+        saveState(); renderEditor(); renderPreview();
+      });
 
       var fields = document.createElement("div");
       fields.className = "link-edit-fields";
@@ -575,7 +602,8 @@
 
     function setClosed(closed) {
       pill.classList.toggle("closed", closed);
-      chevron.textContent = closed ? "⌄" : "›";
+      // 收起：箭头朝上；展开：箭头朝下
+      chevron.textContent = closed ? "⌃" : "⌄";
     }
     setClosed(!!block.defaultCollapsed);
 

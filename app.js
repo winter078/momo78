@@ -321,7 +321,7 @@
     visibleThemes().forEach(function (t) {
       var chip = document.createElement("button");
       chip.type = "button";
-      chip.className = "theme-chip" + (isStudio ? "" : " phone");
+      chip.className = "theme-chip" + (isStudio ? "" : " thumb");
       chip.dataset.id = t.id;
       chip.title = t.name;
       chip.style.background = t.thumb || t.bg;

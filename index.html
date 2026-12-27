@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <title>momo78 · 入口集合</title>
+  <title>芷 · 入口集合</title>
 
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon.svg" />
@@ -12,21 +12,79 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="page" id="page">
+
+  <!-- ============ 编辑视图（左编辑 + 右手机预览） ============ -->
+  <div class="studio" id="studio-view">
+
+    <!-- 顶部工具条：分享按钮 -->
+    <div class="topbar">
+      <span class="topbar-title">编辑台</span>
+      <button class="primary-btn topbar-share" type="button" id="btn-share-open">分享主页 ›</button>
+    </div>
+
+    <!-- 左栏：编辑 / 设置 -->
+    <aside class="editor" id="editor">
+      <section class="panel profile-panel">
+        <div class="profile-row">
+          <div class="avatar sm" id="ed-avatar">M</div>
+          <div class="profile-row-main">
+            <input class="row-input" id="ed-name" type="text" placeholder="名字" />
+            <input class="row-input sub" id="ed-bio" type="text" placeholder="一句话简介" />
+          </div>
+        </div>
+      </section>
+
+      <section class="panel action-row">
+        <button class="primary-btn" type="button" id="btn-add-link">＋ 添加新链接</button>
+        <button class="ghost-btn wide" type="button" id="btn-add-module">添加更多模块</button>
+      </section>
+
+      <section class="panel action-row">
+        <button class="ghost-btn wide" type="button" id="btn-export-config">导出配置（发给助手同步）</button>
+      </section>
+
+      <section class="panel" id="link-list" aria-live="polite"></section>
+
+      <footer class="studio-footer">
+        <span>改完自动保存在本机 · 刷新不丢 · 不经过第三方平台</span>
+      </footer>
+    </aside>
+
+    <!-- 右栏：手机实时预览 -->
+    <aside class="preview" id="preview">
+      <div class="phone">
+        <div class="phone-screen" id="phone-screen">
+          <header class="profile">
+            <div class="avatar" id="pv-avatar"></div>
+            <h1 class="profile-name" id="pv-name"></h1>
+            <p class="profile-bio" id="pv-bio"></p>
+          </header>
+          <section class="links" id="pv-links"></section>
+          <footer class="footer"><span>自己托管 · 不经过第三方聚链平台</span></footer>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ 分享视图（纯展示，只看主页） ============ -->
+  <main class="page share-view" id="share-view" hidden>
+    <div class="share-topbar">
+      <button class="ghost-btn" type="button" id="btn-share-back">‹ 返回编辑</button>
+      <button class="primary-btn" type="button" id="btn-copy-link">复制分享链接</button>
+    </div>
+
     <header class="profile">
-      <div class="avatar" id="avatar"></div>
-      <h1 class="profile-name" id="profile-name"></h1>
-      <p class="profile-bio" id="profile-bio"></p>
+      <div class="avatar" id="sv-avatar"></div>
+      <h1 class="profile-name" id="sv-name"></h1>
+      <p class="profile-bio" id="sv-bio"></p>
     </header>
 
-    <section class="links" id="links" aria-live="polite"></section>
+    <section class="links" id="sv-links" aria-live="polite"></section>
 
-    <footer class="footer">
-      <span>自己托管 · 不经过第三方聚链平台</span>
-    </footer>
+    <footer class="footer"><span>自己托管 · 不经过第三方聚链平台</span></footer>
   </main>
 
   <script src="config.js"></script>
-  <script src="public.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

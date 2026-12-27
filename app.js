@@ -81,6 +81,12 @@
     saveState(); renderEditor(); renderPreview();
   });
 
+  // 空列表提示：插在添加链接按钮下方，仅无链接时显示
+  var emptyHint = document.createElement("div");
+  emptyHint.className = "empty-hint";
+  emptyHint.textContent = "点上面「＋ 添加链接」，把你的入口一条条加进来";
+  document.getElementById("editor").insertBefore(emptyHint, linkList);
+
   // ---------- 顶部面板切换 ----------
   var tabs = document.querySelectorAll(".topnav-tabs .tab");
   tabs.forEach(function (tab) {
@@ -195,6 +201,11 @@
   // ---------- 后台链接卡片渲染 ----------
   function renderEditor() {
     linkList.innerHTML = "";
+    // 没有链接时不显示空卡片槽，只留一句淡提示
+    var empty = state.links.length === 0;
+    linkList.style.display = empty ? "none" : "";
+    emptyHint.style.display = empty ? "" : "none";
+    if (empty) return;
     state.links.forEach(function (link, i) {
       var card = document.createElement("div");
       card.className = "link-card-edit";

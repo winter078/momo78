@@ -395,7 +395,30 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 .block-text {
   font-size: 14px; color: var(--site-text-primary); opacity: 0.86;
   white-space: pre-wrap; line-height: 1.6; padding: 2px 6px;
+  text-align: center;
 }
+.block-group { display: flex; flex-direction: column; gap: 12px; }
+
+/* 组标题胶囊：点击展开/收起本组内容 */
+.block-heading {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; border: none; cursor: pointer; font: inherit;
+  background: var(--site-bg-surface); border: 1px solid var(--border);
+  border-radius: 999px; box-shadow: var(--shadow);
+  padding: 12px 18px; color: var(--site-text-primary);
+}
+.block-heading-title { font-size: 15px; font-weight: 600; }
+.block-heading-chevron {
+  color: var(--site-text-primary); opacity: 0.6; font-size: 17px;
+}
+
+/* 后台：组标题的收起开关与提示 */
+.heading-collapse-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 4px 2px 0;
+}
+.heading-collapse-label { font-size: 14px; color: var(--text-secondary); }
+.heading-hint { font-size: 12px; color: var(--text-muted); padding: 2px 2px 0; }
 .block-copy {
   position: relative; display: flex; flex-direction: column; gap: 3px;
   text-align: left; width: 100%;

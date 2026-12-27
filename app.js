@@ -56,7 +56,10 @@
   if (!state.themeStudio) state.themeStudio = Object.assign(defaultTheme(), legacyTheme);
   if (!state.themeSite) state.themeSite = Object.assign(defaultTheme(), legacyTheme);
   // 旧草稿/旧配置里没有 type 的块，统一按链接处理
-  state.links.forEach(function (b) { if (!b.type) b.type = "link"; });
+  state.links.forEach(function (b) {
+    if (!b.type) b.type = "link";
+    if (b.type === "heading" && typeof b.defaultCollapsed !== "boolean") b.defaultCollapsed = false;
+  });
 
   // 模块定义：选择面板里列出的可添加块
   var MODULES = [
@@ -70,7 +73,7 @@
   function makeBlock(type) {
     var base = { type: type || "link", enabled: true };
     if (type === "link")    return Object.assign(base, { title: "新链接", url: "", desc: "", icon: "", group: "", pin: false, text: "" });
-    if (type === "heading") return Object.assign(base, { title: "小标题", text: "" });
+    if (type === "heading") return Object.assign(base, { title: "小标题", text: "", defaultCollapsed: false });
     if (type === "divider") return base;
     if (type === "text")    return Object.assign(base, { text: "一段介绍文字" });
     if (type === "copy")    return Object.assign(base, { title: "微信号", text: "" });
@@ -253,7 +256,8 @@
       return {
         type: l.type || "link",
         title: l.title || "", url: l.url || "", desc: l.desc || "", icon: l.icon || "",
-        group: l.group || "", pin: !!l.pin, text: l.text || "", enabled: l.enabled !== false,
+        group: l.group || "", pin: !!l.pin, text: l.text || "",
+        defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
       };
     });
     var out = { profile: state.profile, themeStudio: state.themeStudio, themeSite: state.themeSite, links: cleanLinks };
@@ -357,13 +361,37 @@
   function buildEditorFields(block, fields, top) {
     var titleInput, urlInput, textInput, copyInput;
     if (block.type === "heading") {
-      titleInput = document.createElement("input");
+      titleInput = document.createElement("textarea");
       titleInput.className = "field title";
-      titleInput.type = "text";
+      titleInput.rows = 2;
       titleInput.value = block.title;
-      titleInput.placeholder = "小标题";
+      titleInput.placeholder = "点此输入分组标题（支持换行）";
       titleInput.addEventListener("input", function () { block.title = titleInput.value; saveState(); renderPreview(); });
       fields.appendChild(titleInput);
+
+      var collapseRow = document.createElement("div");
+      collapseRow.className = "heading-collapse-row";
+      var collapseLabel = document.createElement("span");
+      collapseLabel.className = "heading-collapse-label";
+      collapseLabel.textContent = "默认收起后续链接";
+      var cSw = document.createElement("label");
+      cSw.className = "switch";
+      var cInput = document.createElement("input");
+      cInput.type = "checkbox";
+      cInput.checked = !!block.defaultCollapsed;
+      cInput.addEventListener("change", function () { block.defaultCollapsed = cInput.checked; saveState(); renderPreview(); });
+      var cTrack = document.createElement("span");
+      cTrack.className = "track";
+      cSw.appendChild(cInput);
+      cSw.appendChild(cTrack);
+      collapseRow.appendChild(collapseLabel);
+      collapseRow.appendChild(cSw);
+      fields.appendChild(collapseRow);
+
+      var hint = document.createElement("div");
+      hint.className = "heading-hint";
+      hint.textContent = "标题通常用于分组、归类显示，默认展开";
+      fields.appendChild(hint);
     } else if (block.type === "text") {
       textInput = document.createElement("textarea");
       textInput.className = "field";
@@ -510,7 +538,19 @@
   }
 
   function renderBlocks(container, blocks) {
-    blocks.forEach(function (b) { container.appendChild(buildBlock(b)); });
+    var groupWrap = null;
+    blocks.forEach(function (b) {
+      if (b.type === "heading") {
+        container.appendChild(buildHeading(b));
+        groupWrap = document.createElement("div");
+        groupWrap.className = "block-group";
+        if (b.defaultCollapsed) groupWrap.style.display = "none";
+        container.appendChild(groupWrap);
+      } else {
+        var target = groupWrap || container;
+        target.appendChild(buildBlock(b));
+      }
+    });
   }
 
   function buildBlock(block) {
@@ -522,10 +562,34 @@
   }
 
   function buildHeading(block) {
-    var t = document.createElement("div");
-    t.className = "group-title";
-    t.textContent = block.title || "";
-    return t;
+    var pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "block-heading";
+
+    var label = document.createElement("span");
+    label.className = "block-heading-title";
+    label.textContent = block.title || "分组";
+
+    var chevron = document.createElement("span");
+    chevron.className = "block-heading-chevron";
+
+    function setClosed(closed) {
+      pill.classList.toggle("closed", closed);
+      chevron.textContent = closed ? "⌄" : "›";
+    }
+    setClosed(!!block.defaultCollapsed);
+
+    pill.appendChild(label);
+    pill.appendChild(chevron);
+
+    pill.addEventListener("click", function () {
+      var wrap = pill.nextElementSibling;
+      if (!wrap) return;
+      var closed = wrap.style.display === "none";
+      wrap.style.display = closed ? "" : "none";
+      setClosed(!closed);
+    });
+    return pill;
   }
 
   function buildDivider() {

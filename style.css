@@ -9,6 +9,7 @@
   --btn-text: #ffffff;
 
   --bg-base: #16181b;
+  --bg-gradient: none;
   --bg-surface: #2c2c2e;
   --bg-elevated: #3a3a3c;
   --field: #3a3a3c;
@@ -24,6 +25,7 @@
 
   /* 后台皮肤（默认深灰护眼，可在外观-网页后台里换） */
   --studio-bg-base: #16181b;
+  --studio-bg-gradient: none;
   --studio-bg-surface: #2c2c2e;
   --studio-field: #3a3a3c;
   --studio-text-primary: #f2f2f4;
@@ -32,6 +34,7 @@
 
   /* 主页皮肤（预览 + 对外分享页，独立一套） */
   --site-bg-base: #16181b;
+  --site-bg-gradient: none;
   --site-bg-surface: #2c2c2e;
   --site-field: #3a3a3c;
   --site-text-primary: #f2f2f4;
@@ -66,13 +69,13 @@ body {
 
 /* 主页皮肤宿主：手机预览 + 对外分享页共用 */
 #site-skin-host { color: var(--site-text-primary); }
-#site-skin-host .share-view { background: var(--site-bg-base); }
+#site-skin-host .share-view { background: var(--site-bg-base); background-image: var(--site-bg-gradient, none); }
 #site-skin-host .phone, #site-skin-host .share-view .profile,
 #site-skin-host .link-card {
   background: var(--site-bg-surface);
   color: var(--site-text-primary);
 }
-#site-skin-host .phone-screen { background: var(--site-bg-base); }
+#site-skin-host .phone-screen { background: var(--site-bg-base); background-image: var(--site-bg-gradient, none); }
 #site-skin-host .primary-btn { background: var(--site-btn-bg); color: var(--site-btn-text); }
 #site-skin-host .link-icon { color: var(--site-btn-bg); }
 #site-skin-host .profile-bio, #site-skin-host .link-desc,
@@ -254,15 +257,16 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
   gap: 12px; margin-bottom: 18px;
 }
 .theme-chip {
-  height: 74px; border-radius: 14px; border: 1px solid var(--border);
-  cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 6px;
-  background: var(--bg-elevated);
+  height: 128px; border-radius: 16px; border: 1px solid var(--border);
+  cursor: pointer; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+  justify-content: center;
 }
 .theme-chip.active { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
-.theme-chip .bar { height: 10px; border-radius: 6px; background: var(--bg-surface); }
-.theme-chip .bar.short { width: 70%; }
+.theme-chip .bar { height: 14px; border-radius: 8px; }
+.theme-chip .bar.short { width: 72%; }
 
 .theme-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.custom-hint { margin: 2px 0 14px; font-size: 13px; color: var(--text-secondary); }
 .field-label { width: 96px; font-size: 14px; color: var(--text-secondary); flex-shrink: 0; }
 .color-field { display: flex; align-items: center; gap: 10px; flex: 1; }
 .color-field input[type="color"] {

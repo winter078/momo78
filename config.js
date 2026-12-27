@@ -86,7 +86,7 @@ window.SITE_CONFIG = {
     { type: "link", title: "咱喵",        url: "https://ai.zmeowo.com/" },
     { type: "link", title: "悦阁",        url: "https://cn.yuego.top/" },
     { type: "link", title: "星河",        url: "https://ai.xingheai.cc/" },
-    { type: "link", title: "STA1N",       url: "https://sta1n.ai/wallet" },
+    { type: "link", title: "STA1N",       url: "https://sta1n.ai/sign-up?aff=cGX7" },
     { type: "link", title: "月栖",        url: "https://api.yueqiai.top/" },
     { type: "link", title: "语渡",        url: "https://yuduapi.pro/sign-up?aff=5u78" },
 

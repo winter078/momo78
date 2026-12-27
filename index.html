@@ -16,37 +16,35 @@
   <!-- ============ 编辑视图（左编辑 + 右手机预览） ============ -->
   <div class="studio" id="studio-view">
 
-    <!-- 顶部工具条：分享按钮 -->
     <div class="topbar">
       <span class="topbar-title">编辑台</span>
-      <button class="primary-btn topbar-share" type="button" id="btn-share-open">分享主页 ›</button>
+      <button class="primary-btn" type="button" id="btn-share-open">分享主页</button>
     </div>
 
     <!-- 左栏：编辑 / 设置 -->
     <aside class="editor" id="editor">
       <section class="panel profile-panel">
         <div class="profile-row">
-          <div class="avatar sm" id="ed-avatar">M</div>
+          <div class="avatar" id="ed-avatar">M</div>
           <div class="profile-row-main">
-            <input class="row-input" id="ed-name" type="text" placeholder="名字" />
-            <input class="row-input sub" id="ed-bio" type="text" placeholder="一句话简介" />
+            <input class="field" id="ed-name" type="text" placeholder="名字" />
+            <input class="field sub" id="ed-bio" type="text" placeholder="一句话简介" />
           </div>
         </div>
       </section>
 
-      <section class="panel action-row">
-        <button class="primary-btn" type="button" id="btn-add-link">＋ 添加新链接</button>
-        <button class="ghost-btn wide" type="button" id="btn-add-module">添加更多模块</button>
-      </section>
-
-      <section class="panel action-row">
-        <button class="ghost-btn wide" type="button" id="btn-export-config">导出配置（发给助手同步）</button>
+      <section class="action-row">
+        <button class="primary-btn" type="button" id="btn-add-link">＋ 添加链接</button>
       </section>
 
       <section class="panel" id="link-list" aria-live="polite"></section>
 
+      <section class="action-row">
+        <button class="ghost-btn wide" type="button" id="btn-export-config">导出配置（发给助手同步）</button>
+      </section>
+
       <footer class="studio-footer">
-        <span>改完自动保存在本机 · 刷新不丢 · 不经过第三方平台</span>
+        <span>改动自动保存在本机 · 刷新不丢 · 不经过第三方平台</span>
       </footer>
     </aside>
 
@@ -67,10 +65,10 @@
   </div>
 
   <!-- ============ 分享视图（纯展示，只看主页） ============ -->
-  <main class="page share-view" id="share-view" hidden>
+  <main class="share-view" id="share-view" hidden>
     <div class="share-topbar">
       <button class="ghost-btn" type="button" id="btn-share-back">‹ 返回编辑</button>
-      <button class="primary-btn" type="button" id="btn-copy-link">复制分享链接</button>
+      <button class="primary-btn" type="button" id="btn-copy-link">复制链接</button>
     </div>
 
     <header class="profile">

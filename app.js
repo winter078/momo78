@@ -9,7 +9,6 @@
   var cfg = window.SITE_CONFIG || { profile: {}, links: [] };
   var STORAGE_KEY = "momo78-state-v1";
 
-  // 先读本地已自动保存的内容；没有就用配置里的初始值
   function loadState() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
@@ -20,10 +19,9 @@
 
   var saved = loadState();
 
-  // 本地可编辑状态（自动保存到 localStorage）
   var state = saved || {
     profile: {
-      name: cfg.profile?.name || "momo",
+      name: cfg.profile?.name || "未命名",
       bio: cfg.profile?.bio || "",
       avatar: cfg.profile?.avatar || "",
     },
@@ -40,14 +38,12 @@
     }),
   };
 
-  // 实时保存：任何改动立刻写进本地，刷新/关掉再开都还在
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
   }
 
-  // ---------- DOM 引用 ----------
   var edName = document.getElementById("ed-name");
   var edBio = document.getElementById("ed-bio");
   var edAvatar = document.getElementById("ed-avatar");
@@ -58,7 +54,6 @@
   var pvBio = document.getElementById("pv-bio");
   var pvLinks = document.getElementById("pv-links");
 
-  // 分享视图元素
   var studioView = document.getElementById("studio-view");
   var shareView = document.getElementById("share-view");
   var svAvatar = document.getElementById("sv-avatar");
@@ -66,7 +61,6 @@
   var svBio = document.getElementById("sv-bio");
   var svLinks = document.getElementById("sv-links");
 
-  // ---------- 资料区 ----------
   edName.value = state.profile.name;
   edBio.value = state.profile.bio;
 
@@ -88,11 +82,6 @@
     renderPreview();
   });
 
-  document.getElementById("btn-add-module").addEventListener("click", function () {
-    // 预留「更多模块」位，后面再扩展
-  });
-
-  // 导出当前配置：生成 config.js 文本，复制下来发给助手同步进仓库
   document.getElementById("btn-export-config").addEventListener("click", function () {
     var cleanLinks = state.links.map(function (l) {
       return {
@@ -118,14 +107,12 @@
     alert("配置已复制，把这段内容发给助手，就能同步到线上主页。");
   });
 
-  // ---------- 后台链接卡片渲染 ----------
   function renderEditor() {
     linkList.innerHTML = "";
     state.links.forEach(function (link, i) {
       var card = document.createElement("div");
       card.className = "link-card-edit";
 
-      // 顶部：拖拽柄 + 输入 + 开关
       var top = document.createElement("div");
       top.className = "link-edit-top";
 
@@ -137,13 +124,14 @@
       fields.className = "link-edit-fields";
 
       var titleInput = document.createElement("input");
-      titleInput.className = "title";
+      titleInput.className = "field title";
       titleInput.type = "text";
       titleInput.value = link.title;
       titleInput.placeholder = "标题";
       titleInput.addEventListener("input", function () { link.title = titleInput.value; saveState(); renderPreview(); });
 
       var urlInput = document.createElement("input");
+      urlInput.className = "field";
       urlInput.type = "text";
       urlInput.value = link.url;
       urlInput.placeholder = "https://";
@@ -167,7 +155,6 @@
       top.appendChild(fields);
       top.appendChild(sw);
 
-      // 底部工具条：图标 / 锁 / 收藏 / 复制 / 右移 / 删除
       var tools = document.createElement("div");
       tools.className = "link-edit-tools";
 
@@ -211,7 +198,6 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
   }
 
-  // ---------- 右侧手机预览渲染 ----------
   function renderPreview() {
     pvName.textContent = state.profile.name || "未命名";
     pvBio.textContent = state.profile.bio || "";
@@ -236,7 +222,6 @@
       fillLinkList(pvLinks, links);
     }
 
-    // 同步分享展示页
     svName.textContent = state.profile.name || "未命名";
     svBio.textContent = state.profile.bio || "";
     svBio.style.display = state.profile.bio ? "" : "none";
@@ -256,7 +241,6 @@
     }
   }
 
-  // 置顶排序 + 分组，填进给定容器
   function fillLinkList(container, links) {
     links.sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); });
 
@@ -318,7 +302,6 @@
   renderEditor();
   renderPreview();
 
-  // ---------- 编辑视图 ⇄ 分享视图 切换 ----------
   document.getElementById("btn-share-open").addEventListener("click", function () {
     studioView.hidden = true;
     shareView.hidden = false;
@@ -330,7 +313,6 @@
     window.scrollTo(0, 0);
   });
   document.getElementById("btn-copy-link").addEventListener("click", function () {
-    // 线上正式地址；本地打开时复制当前地址
     var url = location.href.split("?")[0];
     copyText(url);
     alert("链接已复制，发给别人打开就是纯展示主页。");

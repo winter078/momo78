@@ -586,3 +586,34 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 .banner-edit-row { display: flex; gap: 10px; }
 .banner-edit-row .ghost-btn { flex: 1; }
 .banner-upload-btn { background: var(--studio-field); color: var(--studio-text-primary); }
+
+/* ---------- 开屏启动页 ---------- */
+#mz-splash {
+  position: fixed; inset: 0; z-index: 2147483000;
+  overflow: hidden; background: #16181b;
+  transition: opacity .32s ease;
+}
+#mz-splash.mz-splash-out { opacity: 0; pointer-events: none; }
+.mz-splash-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mz-splash-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,14,22,.20) 0%, rgba(10,14,22,0) 38%, rgba(10,14,22,.30) 100%);
+}
+.mz-splash-brand {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(132px + env(safe-area-inset-bottom));
+  text-align: center; color: #f2f2f4;
+  font-size: 21px; font-weight: 600; letter-spacing: 4px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
+.mz-splash-bar {
+  position: absolute; left: 0; right: 0; margin: auto;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  width: 168px; height: 4px; border-radius: 999px;
+  background: rgba(255,255,255,.22); overflow: hidden;
+}
+.mz-splash-fill {
+  height: 100%; width: 0; border-radius: 999px; background: #9ecbff;
+  animation: mzSplashBar 1.4s ease-out forwards;
+}
+@keyframes mzSplashBar { to { width: 100%; } }

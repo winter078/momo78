@@ -187,7 +187,9 @@ body {
 .link-card-edit + .link-card-edit { margin-top: 12px; }
 
 .link-edit-top { display: flex; align-items: center; gap: 12px; }
-.drag-handle { color: var(--text-muted); cursor: grab; font-size: 18px; flex-shrink: 0; }
+.link-card-edit { cursor: grab; }
+.link-card-edit:active { cursor: grabbing; }
+.drag-handle { color: var(--text-muted); cursor: grab; font-size: 18px; flex-shrink: 0; padding: 4px 6px; margin: -4px -2px; }
 .drag-handle:active { cursor: grabbing; }
 .link-card-edit.dragging { opacity: 0.5; }
 .link-card-edit.drop-target { outline: 2px solid var(--btn-bg); outline-offset: 2px; }

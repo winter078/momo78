@@ -59,6 +59,8 @@
         pin: !!l.pin,
         text: l.text || "",
         image: l.image || "",
+        level: l.level || "",
+        defaultCollapsed: !!l.defaultCollapsed,
         enabled: l.enabled !== false,
       };
     }),
@@ -96,7 +98,7 @@
   function makeBlock(type) {
     var base = { type: type || "link", enabled: true };
     if (type === "link")    return Object.assign(base, { title: "新链接", url: "", desc: "", icon: "", group: "", pin: false, text: "" });
-    if (type === "heading") return Object.assign(base, { title: "小标题", text: "", defaultCollapsed: false });
+    if (type === "heading") return Object.assign(base, { title: "小标题", text: "", level: "", defaultCollapsed: false });
     if (type === "divider") return base;
     if (type === "text")    return Object.assign(base, { text: "一段介绍文字" });
     if (type === "copy")    return Object.assign(base, { title: "微信号", text: "" });
@@ -387,7 +389,7 @@
         type: l.type || "link",
         title: l.title || "", url: l.url || "", desc: l.desc || "", remark: l.remark || "", icon: l.icon || "",
         group: l.group || "", pin: !!l.pin, text: l.text || "", image: l.image || "",
-        defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
+        level: l.level || "", defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
       };
     });
     var out = { profile: state.profile, themeStudio: state.themeStudio, themeSite: state.themeSite, links: cleanLinks };
@@ -426,7 +428,7 @@
       type: l.type || "link",
       title: l.title || "", url: l.url || "", desc: l.desc || "", remark: l.remark || "", icon: l.icon || "",
       group: l.group || "", pin: !!l.pin, text: l.text || "", image: l.image || "",
-      defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
+      level: l.level || "", defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
     };
   }
 
@@ -963,10 +965,15 @@
     blocks.forEach(function (b) {
       if (b.type === "heading") {
         container.appendChild(buildHeading(b));
-        groupWrap = document.createElement("div");
-        groupWrap.className = "block-group";
-        if (b.defaultCollapsed) groupWrap.classList.add("closed");
-        container.appendChild(groupWrap);
+        if (b.level === "parent") {
+          // 一级分类名：不建折叠组，下面的二级分组各自成组
+          groupWrap = null;
+        } else {
+          groupWrap = document.createElement("div");
+          groupWrap.className = "block-group";
+          if (b.defaultCollapsed) groupWrap.classList.add("closed");
+          container.appendChild(groupWrap);
+        }
       } else {
         var target = groupWrap || container;
         target.appendChild(buildBlock(b));
@@ -985,34 +992,38 @@
   }
 
   function buildHeading(block) {
+    var isParent = block.level === "parent";
     var pill = document.createElement("button");
     pill.type = "button";
-    pill.className = "block-heading";
+    pill.className = "block-heading" + (isParent ? " is-parent" : "");
+    if (isParent) pill.disabled = true;
 
     var label = document.createElement("span");
     label.className = "block-heading-title";
     label.textContent = block.title || "分组";
-
-    var chevron = document.createElement("span");
-    chevron.className = "block-heading-chevron";
-
-    function setClosed(closed) {
-      pill.classList.toggle("closed", closed);
-      // 收起：箭头朝上；展开：箭头朝下
-      chevron.textContent = closed ? "⌃" : "⌄";
-    }
-    setClosed(!!block.defaultCollapsed);
-
     pill.appendChild(label);
-    pill.appendChild(chevron);
 
-    pill.addEventListener("click", function () {
-      var wrap = pill.nextElementSibling;
-      if (!wrap) return;
-      var closed = wrap.classList.contains("closed");
-      wrap.classList.toggle("closed", !closed);
-      setClosed(!closed);
-    });
+    if (!isParent) {
+      var chevron = document.createElement("span");
+      chevron.className = "block-heading-chevron";
+
+      function setClosed(closed) {
+        pill.classList.toggle("closed", closed);
+        // 收起：箭头朝上；展开：箭头朝下
+        chevron.textContent = closed ? "⌃" : "⌄";
+      }
+      setClosed(!!block.defaultCollapsed);
+
+      pill.appendChild(chevron);
+
+      pill.addEventListener("click", function () {
+        var wrap = pill.nextElementSibling;
+        if (!wrap) return;
+        var closed = wrap.classList.contains("closed");
+        wrap.classList.toggle("closed", !closed);
+        setClosed(!closed);
+      });
+    }
     return pill;
   }
 

@@ -174,7 +174,7 @@ body {
 
 /* 操作行 */
 .action-row { display: flex; gap: 12px; }
-.action-row .primary-btn { flex: 1; }
+.action-row > * { flex: 1; }
 
 /* 后台链接卡片 */
 .link-card-edit {
@@ -338,3 +338,72 @@ body {
   .preview { position: static; order: -1; }
   .phone { width: 100%; }
 }
+
+/* ---------- 后台：多行文本 / 类型提示 ---------- */
+textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
+.block-type-note {
+  font-size: 14px; color: var(--text-secondary);
+  padding: 11px 13px; border-radius: 12px; background: var(--field);
+}
+
+/* ---------- 模块选择面板（浮层，跟随后台皮肤） ---------- */
+.module-modal {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 20px;
+}
+.module-modal[hidden] { display: none !important; }
+.module-modal-panel {
+  width: 100%; max-width: 420px;
+  background: var(--studio-bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.module-modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px 10px;
+}
+.module-modal-title { font-size: 16px; font-weight: 700; color: var(--studio-text-primary); }
+.module-modal-head .ghost-btn { background: var(--studio-field); color: var(--studio-text-primary); padding: 7px 10px; }
+.module-list { display: flex; flex-direction: column; padding: 6px 12px 16px; }
+.module-item {
+  display: flex; align-items: center; gap: 14px;
+  border: none; background: transparent; cursor: pointer;
+  padding: 13px 10px; border-radius: 14px; text-align: left;
+  color: var(--studio-text-primary); font: inherit;
+}
+.module-item:active { background: var(--studio-field); }
+.module-item-icon {
+  flex-shrink: 0; width: 42px; height: 42px; border-radius: 13px;
+  background: var(--studio-field);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: var(--studio-btn-bg);
+}
+.module-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.module-item-name { font-size: 15px; font-weight: 600; }
+.module-item-desc { font-size: 12.5px; color: var(--text-secondary); }
+.module-item-add { flex-shrink: 0; font-size: 13px; font-weight: 600; color: var(--studio-btn-bg); }
+
+/* ---------- 主页预览：非链接块 ---------- */
+.block-divider {
+  height: 0.5px; margin: 4px 6px;
+  background: var(--separator);
+}
+.block-text {
+  font-size: 14px; color: var(--site-text-primary); opacity: 0.86;
+  white-space: pre-wrap; line-height: 1.6; padding: 2px 6px;
+}
+.block-copy {
+  position: relative; display: flex; flex-direction: column; gap: 3px;
+  text-align: left; width: 100%;
+  background: var(--site-bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow);
+  padding: 14px 16px; cursor: pointer; font: inherit;
+  color: var(--site-text-primary);
+}
+.block-copy-label { font-size: 13px; color: var(--site-text-primary); opacity: 0.66; }
+.block-copy-value { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.block-copy-icon { position: absolute; right: 16px; top: 16px; color: var(--text-muted); font-size: 16px; }

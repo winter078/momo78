@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon.svg" />
 
-  <link rel="stylesheet" href="style.css?v=20261227e" />
+  <link rel="stylesheet" href="style.css?v=20261227f" />
 </head>
 <body>
 
@@ -49,6 +49,7 @@
 
       <section class="action-row" data-panel="panel-make">
         <button class="primary-btn" type="button" id="btn-add-link">＋ 添加链接</button>
+        <button class="ghost-btn" type="button" id="btn-add-module">＋ 添加模块</button>
       </section>
 
       <section class="panel" id="link-list" aria-live="polite" data-panel="panel-make"></section>
@@ -156,7 +157,18 @@
     <footer class="footer"><span>自己托管 · 不经过第三方聚链平台</span></footer>
   </main>
 
+  <!-- 模块选择面板 -->
+  <div class="module-modal" id="module-modal" hidden>
+    <div class="module-modal-panel">
+      <div class="module-modal-head">
+        <span class="module-modal-title">添加模块</span>
+        <button class="ghost-btn" type="button" id="module-modal-close">✕</button>
+      </div>
+      <div class="module-list" id="module-list"></div>
+    </div>
+  </div>
+
   <script src="config.js"></script>
-  <script src="app.js?v=20261227e"></script>
+  <script src="app.js?v=20261227f"></script>
 </body>
 </html>

@@ -41,18 +41,41 @@
     themeSite: Object.assign(defaultTheme(), legacyTheme),
     links: (Array.isArray(cfg.links) ? cfg.links : []).map(function (l) {
       return {
+        type: l.type || "link",
         title: l.title || "",
         url: l.url || "",
         desc: l.desc || "",
         icon: l.icon || "",
         group: l.group || "",
         pin: !!l.pin,
+        text: l.text || "",
         enabled: l.enabled !== false,
       };
     }),
   };
   if (!state.themeStudio) state.themeStudio = Object.assign(defaultTheme(), legacyTheme);
   if (!state.themeSite) state.themeSite = Object.assign(defaultTheme(), legacyTheme);
+  // 旧草稿/旧配置里没有 type 的块，统一按链接处理
+  state.links.forEach(function (b) { if (!b.type) b.type = "link"; });
+
+  // 模块定义：选择面板里列出的可添加块
+  var MODULES = [
+    { type: "link",    icon: "🔗", name: "链接直达",   desc: "点击进入任意网址、社交主页、公众号等" },
+    { type: "heading", icon: "H",  name: "组标题",     desc: "给下面的入口分一组小标题" },
+    { type: "divider", icon: "┊",  name: "分割线",     desc: "两组之间一条分隔线" },
+    { type: "text",    icon: "Aa", name: "文本块",     desc: "一段介绍文字，不跳转" },
+    { type: "copy",    icon: "⧉",  name: "可复制文本", desc: "微信号/邮箱/手机号，点一下复制" },
+  ];
+
+  function makeBlock(type) {
+    var base = { type: type || "link", enabled: true };
+    if (type === "link")    return Object.assign(base, { title: "新链接", url: "", desc: "", icon: "", group: "", pin: false, text: "" });
+    if (type === "heading") return Object.assign(base, { title: "小标题", text: "" });
+    if (type === "divider") return base;
+    if (type === "text")    return Object.assign(base, { text: "一段介绍文字" });
+    if (type === "copy")    return Object.assign(base, { title: "微信号", text: "" });
+    return base;
+  }
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -86,15 +109,46 @@
     state.profile.bio = edBio.value; saveState(); renderPreview();
   });
 
-  document.getElementById("btn-add-link").addEventListener("click", function () {
-    state.links.push({ title: "新链接", url: "", desc: "", icon: "", group: "", pin: false, enabled: true });
+  function addBlock(type) {
+    state.links.push(makeBlock(type));
     saveState(); renderEditor(); renderPreview();
+  }
+
+  // 快捷入口：直接加链接
+  document.getElementById("btn-add-link").addEventListener("click", function () {
+    addBlock("link");
   });
 
-  // 空列表提示：插在添加链接按钮下方，仅无链接时显示
+  // 模块选择面板
+  var moduleModal = document.getElementById("module-modal");
+  var moduleList = document.getElementById("module-list");
+
+  MODULES.forEach(function (m) {
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "module-item";
+    row.innerHTML =
+      '<span class="module-item-icon">' + m.icon + "</span>" +
+      '<span class="module-item-main"><span class="module-item-name">' + m.name + "</span>" +
+      '<span class="module-item-desc">' + m.desc + "</span></span>" +
+      '<span class="module-item-add">添加</span>';
+    row.addEventListener("click", function () {
+      addBlock(m.type);
+      closeModuleModal();
+    });
+    moduleList.appendChild(row);
+  });
+
+  function openModuleModal() { moduleModal.hidden = false; }
+  function closeModuleModal() { moduleModal.hidden = true; }
+  document.getElementById("btn-add-module").addEventListener("click", openModuleModal);
+  document.getElementById("module-modal-close").addEventListener("click", closeModuleModal);
+  moduleModal.addEventListener("click", function (e) { if (e.target === moduleModal) closeModuleModal(); });
+
+  // 空列表提示：插在按钮下方，仅无块时显示
   var emptyHint = document.createElement("div");
   emptyHint.className = "empty-hint";
-  emptyHint.textContent = "点上面「＋ 添加链接」，把你的入口一条条加进来";
+  emptyHint.textContent = "点上面「＋ 添加链接」快速加入口，或「＋ 添加模块」选其他类型";
   document.getElementById("editor").insertBefore(emptyHint, linkList);
 
   // ---------- 顶部面板切换 ----------
@@ -197,8 +251,9 @@
   document.getElementById("btn-export-config").addEventListener("click", function () {
     var cleanLinks = state.links.map(function (l) {
       return {
-        title: l.title, url: l.url, desc: l.desc || "", icon: l.icon || "",
-        group: l.group || "", pin: !!l.pin, enabled: l.enabled !== false,
+        type: l.type || "link",
+        title: l.title || "", url: l.url || "", desc: l.desc || "", icon: l.icon || "",
+        group: l.group || "", pin: !!l.pin, text: l.text || "", enabled: l.enabled !== false,
       };
     });
     var out = { profile: state.profile, themeStudio: state.themeStudio, themeSite: state.themeSite, links: cleanLinks };
@@ -230,15 +285,15 @@
     reader.readAsText(f);
   });
 
-  // ---------- 后台链接卡片渲染 ----------
+  // ---------- 后台块卡片渲染 ----------
   function renderEditor() {
     linkList.innerHTML = "";
-    // 没有链接时不显示空卡片槽，只留一句淡提示
+    // 没有块时不显示空卡片槽，只留一句淡提示
     var empty = state.links.length === 0;
     linkList.style.display = empty ? "none" : "";
     emptyHint.style.display = empty ? "" : "none";
     if (empty) return;
-    state.links.forEach(function (link, i) {
+    state.links.forEach(function (block, i) {
       var card = document.createElement("div");
       card.className = "link-card-edit";
 
@@ -251,30 +306,14 @@
 
       var fields = document.createElement("div");
       fields.className = "link-edit-fields";
-
-      var titleInput = document.createElement("input");
-      titleInput.className = "field title";
-      titleInput.type = "text";
-      titleInput.value = link.title;
-      titleInput.placeholder = "标题";
-      titleInput.addEventListener("input", function () { link.title = titleInput.value; saveState(); renderPreview(); });
-
-      var urlInput = document.createElement("input");
-      urlInput.className = "field";
-      urlInput.type = "text";
-      urlInput.value = link.url;
-      urlInput.placeholder = "https://";
-      urlInput.addEventListener("input", function () { link.url = urlInput.value; saveState(); renderPreview(); });
-
-      fields.appendChild(titleInput);
-      fields.appendChild(urlInput);
+      buildEditorFields(block, fields, top);
 
       var sw = document.createElement("label");
       sw.className = "switch";
       var swInput = document.createElement("input");
       swInput.type = "checkbox";
-      swInput.checked = link.enabled;
-      swInput.addEventListener("change", function () { link.enabled = swInput.checked; saveState(); renderPreview(); });
+      swInput.checked = block.enabled;
+      swInput.addEventListener("change", function () { block.enabled = swInput.checked; saveState(); renderPreview(); });
       var track = document.createElement("span");
       track.className = "track";
       sw.appendChild(swInput);
@@ -287,18 +326,20 @@
       var tools = document.createElement("div");
       tools.className = "link-edit-tools";
 
-      tools.appendChild(toolBtn("🖼", "图标", function () {}));
-      tools.appendChild(toolBtn("🔒", "锁定", function () {}));
-      tools.appendChild(toolBtn("☆", "收藏", function () {}));
-      tools.appendChild(toolBtn("↗", "访问", function () { if (link.url) window.open(link.url, "_blank"); }));
-      tools.appendChild(toolBtn("⧉", "复制链接", function () { copyText(link.url); }));
+      if (block.type === "link") {
+        tools.appendChild(toolBtn("↗", "访问", function () { if (block.url) window.open(block.url, "_blank"); }));
+        tools.appendChild(toolBtn("⧉", "复制链接", function () { copyText(block.url); }));
+      }
+      if (block.type === "copy") {
+        tools.appendChild(toolBtn("⧉", "复制内容", function () { copyText(block.text); }));
+      }
 
       var spacer = document.createElement("span");
       spacer.className = "spacer";
       tools.appendChild(spacer);
 
       tools.appendChild(toolBtn("＋", "复制卡片", function () {
-        state.links.splice(i + 1, 0, Object.assign({}, link));
+        state.links.splice(i + 1, 0, Object.assign({}, block));
         saveState(); renderEditor(); renderPreview();
       }));
       tools.appendChild(toolBtn("🗑", "删除", function () {
@@ -310,6 +351,64 @@
       card.appendChild(tools);
       linkList.appendChild(card);
     });
+  }
+
+  // 按块类型生成后台编辑字段
+  function buildEditorFields(block, fields, top) {
+    var titleInput, urlInput, textInput, copyInput;
+    if (block.type === "heading") {
+      titleInput = document.createElement("input");
+      titleInput.className = "field title";
+      titleInput.type = "text";
+      titleInput.value = block.title;
+      titleInput.placeholder = "小标题";
+      titleInput.addEventListener("input", function () { block.title = titleInput.value; saveState(); renderPreview(); });
+      fields.appendChild(titleInput);
+    } else if (block.type === "text") {
+      textInput = document.createElement("textarea");
+      textInput.className = "field";
+      textInput.rows = 3;
+      textInput.value = block.text;
+      textInput.placeholder = "一段介绍文字，可换行";
+      textInput.addEventListener("input", function () { block.text = textInput.value; saveState(); renderPreview(); });
+      fields.appendChild(textInput);
+    } else if (block.type === "copy") {
+      titleInput = document.createElement("input");
+      titleInput.className = "field title";
+      titleInput.type = "text";
+      titleInput.value = block.title;
+      titleInput.placeholder = "说明（如：微信号）";
+      titleInput.addEventListener("input", function () { block.title = titleInput.value; saveState(); renderPreview(); });
+      copyInput = document.createElement("input");
+      copyInput.className = "field";
+      copyInput.type = "text";
+      copyInput.value = block.text;
+      copyInput.placeholder = "要复制的内容";
+      copyInput.addEventListener("input", function () { block.text = copyInput.value; saveState(); renderPreview(); });
+      fields.appendChild(titleInput);
+      fields.appendChild(copyInput);
+    } else if (block.type === "divider") {
+      var note = document.createElement("div");
+      note.className = "block-type-note";
+      note.textContent = "分割线";
+      fields.appendChild(note);
+    } else {
+      // link（默认）
+      titleInput = document.createElement("input");
+      titleInput.className = "field title";
+      titleInput.type = "text";
+      titleInput.value = block.title;
+      titleInput.placeholder = "标题";
+      titleInput.addEventListener("input", function () { block.title = titleInput.value; saveState(); renderPreview(); });
+      urlInput = document.createElement("input");
+      urlInput.className = "field";
+      urlInput.type = "text";
+      urlInput.value = block.url;
+      urlInput.placeholder = "https://";
+      urlInput.addEventListener("input", function () { block.url = urlInput.value; saveState(); renderPreview(); });
+      fields.appendChild(titleInput);
+      fields.appendChild(urlInput);
+    }
   }
 
   function toolBtn(icon, label, onClick) {
@@ -388,7 +487,7 @@
     if (!links.length) {
       pvLinks.innerHTML = '<div class="empty">还没有启用的入口</div>';
     } else {
-      fillLinkList(pvLinks, links);
+      renderBlocks(pvLinks, links);
     }
 
     svName.textContent = state.profile.name || "未命名";
@@ -406,36 +505,65 @@
     if (!links.length) {
       svLinks.innerHTML = '<div class="empty">还没有启用的入口</div>';
     } else {
-      fillLinkList(svLinks, links);
+      renderBlocks(svLinks, links);
     }
   }
 
-  function fillLinkList(container, links) {
-    links.sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); });
-
-    var groups = [];
-    var map = {};
-    links.forEach(function (l) {
-      var g = l.group || "";
-      if (!map[g]) { map[g] = []; groups.push(g); }
-      map[g].push(l);
-    });
-
-    groups.forEach(function (g) {
-      if (g) {
-        var t = document.createElement("div");
-        t.className = "group-title";
-        t.textContent = g;
-        container.appendChild(t);
-      }
-      var list = document.createElement("div");
-      list.className = "card-list";
-      map[g].forEach(function (l) { list.appendChild(buildCard(l)); });
-      container.appendChild(list);
-    });
+  function renderBlocks(container, blocks) {
+    blocks.forEach(function (b) { container.appendChild(buildBlock(b)); });
   }
 
-  function buildCard(link) {
+  function buildBlock(block) {
+    if (block.type === "heading") return buildHeading(block);
+    if (block.type === "divider") return buildDivider();
+    if (block.type === "text") return buildText(block);
+    if (block.type === "copy") return buildCopy(block);
+    return buildLink(block);
+  }
+
+  function buildHeading(block) {
+    var t = document.createElement("div");
+    t.className = "group-title";
+    t.textContent = block.title || "";
+    return t;
+  }
+
+  function buildDivider() {
+    var d = document.createElement("div");
+    d.className = "block-divider";
+    return d;
+  }
+
+  function buildText(block) {
+    var t = document.createElement("div");
+    t.className = "block-text";
+    t.textContent = block.text || "";
+    return t;
+  }
+
+  function buildCopy(block) {
+    var c = document.createElement("button");
+    c.type = "button";
+    c.className = "block-copy";
+    c.addEventListener("click", function () { copyText(block.text); });
+    if (block.title) {
+      var label = document.createElement("div");
+      label.className = "block-copy-label";
+      label.textContent = block.title;
+      c.appendChild(label);
+    }
+    var value = document.createElement("div");
+    value.className = "block-copy-value";
+    value.textContent = block.text || "";
+    c.appendChild(value);
+    var icon = document.createElement("span");
+    icon.className = "block-copy-icon";
+    icon.textContent = "⧉";
+    c.appendChild(icon);
+    return c;
+  }
+
+  function buildLink(link) {
     var a = document.createElement("a");
     a.className = "link-card";
     a.href = link.url || "#";

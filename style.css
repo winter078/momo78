@@ -1,39 +1,26 @@
 /* ============================================================
  * momo78 · 样式（对齐小手机：苹果原生 · 实心卡片 · 单一强调色）
- * 深色纯黑护眼；内容卡片实心，仅顶部/浮层走磨砂；不叠彩色光斑
+ * 深色护眼；内容卡片实心，仅顶部/浮层走磨砂；不叠彩色光斑
  * ============================================================ */
 
 :root {
-  --accent: #007aff;
-  --bg-base: #f2f3f7;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f5f6f8;
-  --field: #eceef1;
-  --text-primary: #111214;
-  --text-secondary: #5b5f66;
-  --text-muted: #9aa0a8;
-  --border: rgba(17, 18, 20, 0.08);
-  --separator: rgba(17, 18, 20, 0.12);
-  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-  --hero-tint: rgba(0, 122, 255, 0.1);
+  --accent: #0a84ff;
+  --btn-bg: #0a84ff;
+  --btn-text: #ffffff;
+
+  --bg-base: #16181b;
+  --bg-surface: #2c2c2e;
+  --bg-elevated: #3a3a3c;
+  --field: #3a3a3c;
+  --text-primary: #f2f2f4;
+  --text-secondary: #a8adb5;
+  --text-muted: #6e737b;
+  --border: rgba(255, 255, 255, 0.09);
+  --separator: rgba(255, 255, 255, 0.14);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --hero-tint: rgba(10, 132, 255, 0.18);
   --radius-lg: 18px;
   --radius-md: 14px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-base: #000000;
-    --bg-surface: #1c1c1e;
-    --bg-elevated: #2c2c2e;
-    --field: #2c2c2e;
-    --text-primary: #f2f2f4;
-    --text-secondary: #a8adb5;
-    --text-muted: #6e737b;
-    --border: rgba(255, 255, 255, 0.09);
-    --separator: rgba(255, 255, 255, 0.14);
-    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-    --hero-tint: rgba(0, 122, 255, 0.18);
-  }
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,6 +35,7 @@ body {
   line-height: 1.5;
 }
 
+/* ============ 编辑台：左右分栏 ============ */
 .studio {
   display: grid;
   grid-template-columns: minmax(340px, 460px) 1fr;
@@ -59,6 +47,7 @@ body {
   align-items: start;
 }
 
+/* 顶部导航 */
 .topnav {
   grid-column: 1 / -1;
   display: flex;
@@ -66,7 +55,9 @@ body {
   gap: 20px;
   padding: 6px 0 2px;
 }
-.topnav-brand { font-size: 22px; font-weight: 800; color: var(--accent); }
+.topnav-brand {
+  font-size: 22px; font-weight: 800; color: var(--btn-bg);
+}
 .topnav-tabs { display: flex; gap: 4px; flex: 1; }
 .tab {
   border: none; background: transparent; color: var(--text-secondary);
@@ -76,9 +67,10 @@ body {
 .tab.active { color: var(--text-primary); font-weight: 700; }
 .topnav-share { flex: 0 0 auto; }
 
+/* 按钮 */
 .primary-btn {
   border: none; border-radius: var(--radius-md);
-  background: var(--accent); color: #fff;
+  background: var(--btn-bg); color: var(--btn-text);
   font-size: 16px; font-weight: 600;
   padding: 12px 20px; cursor: pointer;
   touch-action: manipulation;
@@ -96,6 +88,7 @@ body {
 .ghost-btn:active { opacity: 0.8; }
 .ghost-btn.wide { width: 100%; }
 
+/* ---------- 左栏编辑器 ---------- */
 .editor { display: flex; flex-direction: column; gap: 16px; }
 
 .panel {
@@ -108,10 +101,11 @@ body {
 .panel-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
 .panel-hint { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
 
+/* 资料卡 */
 .profile-row { display: flex; align-items: center; gap: 14px; }
 .avatar {
   width: 64px; height: 64px; border-radius: 50%;
-  background: var(--hero-tint); color: var(--accent);
+  background: var(--hero-tint); color: var(--btn-bg);
   display: flex; align-items: center; justify-content: center;
   font-size: 26px; font-weight: 700; overflow: hidden;
   border: 1px solid var(--border); flex-shrink: 0;
@@ -119,6 +113,7 @@ body {
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .profile-row-main { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
+/* 输入框：浅灰填充块，无外框 */
 .field {
   width: 100%;
   border: none; background: var(--field);
@@ -128,9 +123,11 @@ body {
 .field::placeholder { color: var(--text-muted); }
 .field.sub { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
 
+/* 操作行 */
 .action-row { display: flex; gap: 12px; }
 .action-row .primary-btn { flex: 1; }
 
+/* 后台链接卡片 */
 .link-card-edit {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -144,6 +141,7 @@ body {
 .drag-handle { color: var(--text-muted); cursor: grab; font-size: 18px; flex-shrink: 0; }
 .link-edit-fields { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
+/* 开关 */
 .switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .switch .track {
@@ -156,9 +154,10 @@ body {
   background: #fff; box-shadow: var(--shadow);
   transition: transform 0.15s ease;
 }
-.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track { background: var(--btn-bg); }
 .switch input:checked + .track::before { transform: translateX(20px); }
 
+/* 卡片底部小工具条 */
 .link-edit-tools { display: flex; align-items: center; gap: 16px; }
 .link-edit-tools .tool {
   cursor: pointer; background: none; border: none;
@@ -169,6 +168,7 @@ body {
 
 .studio-footer { text-align: center; font-size: 13px; color: var(--text-muted); padding-top: 4px; }
 
+/* ---------- 外观面板 ---------- */
 .theme-grid {
   display: grid; grid-template-columns: repeat(4, 1fr);
   gap: 12px; margin-bottom: 18px;
@@ -178,7 +178,7 @@ body {
   cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 6px;
   background: var(--bg-elevated);
 }
-.theme-chip.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-chip.active { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
 .theme-chip .bar { height: 10px; border-radius: 6px; background: var(--bg-surface); }
 .theme-chip .bar.short { width: 70%; }
 
@@ -191,6 +191,7 @@ body {
 }
 .color-hex { flex: 1; }
 
+/* 我的面板 */
 .me-row {
   display: flex; justify-content: space-between; align-items: center;
   padding: 10px 0; border-top: 0.5px solid var(--separator);
@@ -200,6 +201,7 @@ body {
 .me-row span:first-child { color: var(--text-secondary); }
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
 
+/* ---------- 右栏手机预览 ---------- */
 .preview { display: flex; justify-content: center; position: sticky; top: 24px; }
 
 .phone {
@@ -218,11 +220,13 @@ body {
   min-height: 600px;
 }
 
+/* 资料区 */
 .profile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .profile .avatar { width: 84px; height: 84px; font-size: 32px; }
 .profile-name { font-size: 26px; font-weight: 700; letter-spacing: 0.2px; }
 .profile-bio { font-size: 15px; color: var(--text-secondary); max-width: 280px; }
 
+/* 链接列表 */
 .links { display: flex; flex-direction: column; gap: 16px; }
 .group-title { font-size: 13px; font-weight: 600; color: var(--text-muted); padding: 0 6px; }
 .card-list { display: flex; flex-direction: column; gap: 12px; }
@@ -236,7 +240,7 @@ body {
 }
 .link-icon {
   flex-shrink: 0; width: 44px; height: 44px; border-radius: 14px;
-  background: var(--hero-tint); color: var(--accent);
+  background: var(--hero-tint); color: var(--btn-bg);
   display: flex; align-items: center; justify-content: center;
   font-size: 19px; font-weight: 700;
 }
@@ -252,6 +256,7 @@ body {
 
 .footer { text-align: center; font-size: 12px; color: var(--text-muted); padding-top: 4px; }
 
+/* ============ 分享展示页（纯对外） ============ */
 .share-view {
   max-width: 480px; margin: 0 auto;
   padding: max(24px, env(safe-area-inset-top)) 20px 40px;
@@ -261,6 +266,7 @@ body {
 
 .share-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
+/* ---------- 移动端：单列，预览在上 ---------- */
 @media (max-width: 860px) {
   .studio { grid-template-columns: 1fr; }
   .preview { position: static; order: -1; }

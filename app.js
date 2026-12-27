@@ -89,6 +89,8 @@
   var edBio = document.getElementById("ed-bio");
   var edAvatar = document.getElementById("ed-avatar");
   var linkList = document.getElementById("link-list");
+  var searchInput = document.getElementById("block-search");
+  var searchQuery = "";
 
   var pvAvatar = document.getElementById("pv-avatar");
   var pvName = document.getElementById("pv-name");
@@ -111,6 +113,13 @@
   edBio.addEventListener("input", function () {
     state.profile.bio = edBio.value; saveState(); renderPreview();
   });
+
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      searchQuery = searchInput.value;
+      renderEditor();
+    });
+  }
 
   function addBlock(type) {
     state.links.push(makeBlock(type));
@@ -267,7 +276,102 @@
   });
 
   var importFile = document.getElementById("import-file");
+  var dedupeModal = document.getElementById("dedupe-modal");
+  var dedupeList = document.getElementById("dedupe-list");
+  var pendingImport = null; // 暂存本次待导入内容，等查重选择后再落盘
+
   document.getElementById("btn-import-config").addEventListener("click", function () { importFile.click(); });
+
+  function normUrl(u) {
+    if (!u) return "";
+    var s = String(u).trim().toLowerCase();
+    s = s.replace(/^https?:\/\//, "");
+    s = s.replace(/^www\./, "");
+    s = s.replace(/[?#].*$/, "");
+    s = s.replace(/\/+$/, "");
+    return s;
+  }
+
+  function blockKey(b) {
+    if ((b.type || "link") === "link") {
+      var u = normUrl(b.url);
+      return "link:" + (u || ("title:" + (b.title || "").trim().toLowerCase()));
+    }
+    return b.type + ":" + (b.title || "").trim().toLowerCase() + ":" + (b.text || "").trim().toLowerCase();
+  }
+
+  function normalizeImportBlock(l) {
+    return {
+      type: l.type || "link",
+      title: l.title || "", url: l.url || "", desc: l.desc || "", icon: l.icon || "",
+      group: l.group || "", pin: !!l.pin, text: l.text || "",
+      defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
+    };
+  }
+
+  function uniquifyTitle(title, existing) {
+    var base = (title || "未命名").trim() || "未命名";
+    var names = existing.map(function (b) { return (b.title || "").trim(); });
+    var candidate = base, n = 2;
+    while (names.indexOf(candidate) >= 0) { candidate = base + "（" + n + "）"; n++; }
+    return candidate;
+  }
+
+  function applyImport(mode) {
+    if (!pendingImport) return;
+    var p = pendingImport;
+    if (p.profile) state.profile = Object.assign(state.profile, p.profile);
+    if (p.themeStudio) state.themeStudio = Object.assign(state.themeStudio, p.themeStudio);
+    if (p.themeSite) state.themeSite = Object.assign(state.themeSite, p.themeSite);
+    else if (p.theme) state.themeSite = Object.assign(state.themeSite, p.theme);
+
+    var existing = state.links;
+    var keyIndex = new Map();
+    existing.forEach(function (b, idx) { keyIndex.set(blockKey(b), idx); });
+
+    p.links.forEach(function (raw) {
+      var b = Object.assign({}, raw);
+      var k = blockKey(b);
+      if (keyIndex.has(k)) {
+        if (mode === "overwrite") {
+          existing[keyIndex.get(k)] = b;
+        } else if (mode === "rename") {
+          if (b.title) b.title = uniquifyTitle(b.title, existing);
+          else b.text = uniquifyTitle(b.text, existing);
+          existing.push(b);
+          keyIndex.set(blockKey(b), existing.length - 1);
+        }
+        // cancel：不追加任何导入条目
+      } else {
+        existing.push(b);
+        keyIndex.set(k, existing.length - 1);
+      }
+    });
+
+    pendingImport = null;
+    saveState(); applyTheme(); refreshSkins(); renderEditor(); renderPreview();
+  }
+
+  function renderDedupeList(dupes) {
+    dedupeList.innerHTML = "";
+    dupes.forEach(function (d) {
+      var row = document.createElement("div");
+      row.className = "dedupe-item";
+      var existTitle = (d.existing.title || d.existing.text || "未命名").trim();
+      var inTitle = (d.incoming.title || d.incoming.text || "未命名").trim();
+      row.innerHTML =
+        '<div class="dedupe-line"><span class="dedupe-tag">现有</span><span class="dedupe-name"></span>' +
+        (d.existing.url ? '<span class="dedupe-url"></span>' : "") + "</div>" +
+        '<div class="dedupe-line"><span class="dedupe-tag incoming">导入</span><span class="dedupe-name"></span>' +
+        (d.incoming.url ? '<span class="dedupe-url"></span>' : "") + "</div>";
+      row.querySelectorAll(".dedupe-name")[0].textContent = existTitle;
+      row.querySelectorAll(".dedupe-name")[1].textContent = inTitle;
+      if (d.existing.url) row.querySelectorAll(".dedupe-url")[0].textContent = d.existing.url;
+      if (d.incoming.url) row.querySelectorAll(".dedupe-url")[1].textContent = d.incoming.url;
+      dedupeList.appendChild(row);
+    });
+  }
+
   importFile.addEventListener("change", function () {
     var f = importFile.files[0];
     if (!f) return;
@@ -277,28 +381,72 @@
         var raw = String(reader.result);
         var json = raw.replace(/^\s*window\.SITE_CONFIG\s*=\s*/, "").replace(/;\s*$/, "");
         var obj = JSON.parse(json);
-        if (obj.profile) state.profile = Object.assign(state.profile, obj.profile);
-        if (obj.themeStudio) state.themeStudio = Object.assign(state.themeStudio, obj.themeStudio);
-        if (obj.themeSite) state.themeSite = Object.assign(state.themeSite, obj.themeSite);
-        else if (obj.theme) state.themeSite = Object.assign(state.themeSite, obj.theme);
-        if (Array.isArray(obj.links)) state.links = obj.links;
-        saveState(); applyTheme(); refreshSkins(); renderEditor(); renderPreview();
-        alert("配置已导入到本机草稿。");
+        var incoming = (Array.isArray(obj.links) ? obj.links : []).map(normalizeImportBlock);
+
+        var existingKeys = new Map();
+        state.links.forEach(function (b, idx) { existingKeys.set(blockKey(b), idx); });
+        var dupes = [];
+        incoming.forEach(function (b) {
+          var k = blockKey(b);
+          if (existingKeys.has(k)) dupes.push({ existing: state.links[existingKeys.get(k)], incoming: b });
+        });
+
+        pendingImport = {
+          profile: obj.profile, themeStudio: obj.themeStudio, themeSite: obj.themeSite,
+          theme: obj.theme, links: incoming,
+        };
+
+        if (dupes.length === 0) {
+          applyImport("merge");
+          alert("配置已导入到本机草稿。");
+          return;
+        }
+        renderDedupeList(dupes);
+        dedupeModal.hidden = false;
       } catch (e) { alert("导入失败：文件格式不对。"); }
     };
     reader.readAsText(f);
   });
 
+  document.getElementById("dedupe-cancel").addEventListener("click", function () {
+    pendingImport = null;
+    dedupeModal.hidden = true;
+  });
+  document.getElementById("dedupe-rename").addEventListener("click", function () {
+    dedupeModal.hidden = true;
+    applyImport("rename");
+    alert("重复条目已改名追加，其余条目已并入。");
+  });
+  document.getElementById("dedupe-overwrite").addEventListener("click", function () {
+    dedupeModal.hidden = true;
+    applyImport("overwrite");
+    alert("重复条目已用导入内容覆盖，其余条目已并入。");
+  });
+
   // ---------- 后台块卡片渲染 ----------
   var dragIndex = -1;
+
+  function blockMatch(b, q) {
+    var hay = [b.title, b.url, b.desc, b.text, b.group].join(" ").toLowerCase();
+    return hay.indexOf(q) >= 0;
+  }
+
   function renderEditor() {
     linkList.innerHTML = "";
-    // 没有块时不显示空卡片槽，只留一句淡提示
-    var empty = state.links.length === 0;
-    linkList.style.display = empty ? "none" : "";
-    emptyHint.style.display = empty ? "" : "none";
-    if (empty) return;
-    state.links.forEach(function (block, i) {
+    var q = searchQuery.trim().toLowerCase();
+    var visible = state.links.map(function (b, i) { return { b: b, i: i }; })
+      .filter(function (x) { return !q || blockMatch(x.b, q); });
+    var noBlock = state.links.length === 0;
+    var noMatch = !!q && visible.length === 0;
+    linkList.style.display = (noBlock || noMatch) ? "none" : "";
+    emptyHint.style.display = noBlock ? "" : "none";
+    emptyHint.textContent = noBlock
+      ? "点上面「＋ 添加链接」快速加入口，或「＋ 添加模块」选其他类型"
+      : "没有匹配「" + searchQuery.trim() + "」的条目";
+    if (noBlock || noMatch) return;
+    visible.forEach(function (x) {
+      var block = x.b;
+      var i = x.i;
       var card = document.createElement("div");
       card.className = "link-card-edit";
 

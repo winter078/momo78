@@ -6,10 +6,22 @@
   <meta name="theme-color" content="#000000" />
   <title>芷 · 入口集合</title>
 
+  <!-- 转发分享卡片：标题、简介、封面图 -->
+  <meta name="description" content="芷的个人入口集合，社交主页、联系方式都在这里。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="芷 · 入口集合" />
+  <meta property="og:description" content="芷的个人入口集合，社交主页、联系方式都在这里。" />
+  <meta property="og:url" content="https://winter078.github.io/momo78/" />
+  <meta property="og:image" content="https://winter078.github.io/momo78/assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="芷 · 入口集合" />
+  <meta name="twitter:description" content="芷的个人入口集合，社交主页、联系方式都在这里。" />
+  <meta name="twitter:image" content="https://winter078.github.io/momo78/assets/avatar.jpg" />
+
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon.svg" />
 
-  <link rel="stylesheet" href="style.css?v=20261227q" />
+  <link rel="stylesheet" href="style.css?v=20261227r" />
 </head>
 <body>
 
@@ -45,7 +57,7 @@
           </div>
           <div class="profile-row-main">
             <input class="field" id="ed-name" type="text" placeholder="名字" />
-            <input class="field sub" id="ed-bio" type="text" placeholder="一句话简介" />
+            <textarea class="field sub" id="ed-bio" rows="2" placeholder="一句话简介（可换行）"></textarea>
           </div>
         </div>
         <input type="file" id="ed-avatar-file" accept="image/*" hidden />
@@ -196,6 +208,7 @@
   </div>
 
   <script src="config.js"></script>
-  <script src="app.js?v=20261227q"></script>
+  <script src="assets/qrcode.js"></script>
+  <script src="app.js?v=20261227r"></script>
 </body>
 </html>

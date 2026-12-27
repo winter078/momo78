@@ -11,7 +11,7 @@
   // 主题预设（后续美化包可继续往里加）
   var THEMES = [
     { id: "light",  name: "浅色",   bg: "#eceef1", card: "#f7f8fa", field: "#e2e5ea", cardText: "#1c1d20", btn: "#007aff", btnText: "#ffffff" },
-    { id: "blue",   name: "雾蓝",   bg: "#c3d6e8", card: "#f7f8fa", field: "#d8e4ef", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff" },
+    { id: "blue",   name: "雾蓝",   bg: "#c3d6e8", card: "#e6eef5", field: "#d8e4ef", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff" },
     { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", field: "#3a3a3c", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff" },
   ];
 
@@ -57,6 +57,11 @@
   };
   if (!state.themeStudio) state.themeStudio = Object.assign(defaultTheme(), legacyTheme);
   if (!state.themeSite) state.themeSite = Object.assign(defaultTheme(), legacyTheme);
+  // 内置预设的颜色以最新预设为准，校正旧草稿里存下的旧色；自定义(custom)不动
+  [state.themeStudio, state.themeSite].forEach(function (th) {
+    var p = THEMES.find(function (x) { return x.id === th.preset; });
+    if (p) { th.bg = p.bg; th.card = p.card; th.field = p.field; th.cardText = p.cardText; th.btn = p.btn; th.btnText = p.btnText; }
+  });
   // 旧草稿/旧配置里没有 type 的块，统一按链接处理
   state.links.forEach(function (b) {
     if (!b.type) b.type = "link";

@@ -23,6 +23,7 @@ window.SITE_CONFIG = {
     { type: "heading", title: "我的", level: "parent", defaultCollapsed: false },
     { type: "link", title: "酒馆", desc: "SillyTavern", url: "http://43.163.26.98:8000/" },
     { type: "link", title: "言言机", url: "https://momo-phone.pages.dev/phone" },
+    { type: "link", title: "Cloudflare 控制台", desc: "部署后台 · Pages / Workers", url: "https://dash.cloudflare.com" },
 
     { type: "heading", title: "中转站官网直达链接", defaultCollapsed: false },
 

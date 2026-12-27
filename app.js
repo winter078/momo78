@@ -317,17 +317,24 @@
   }
   function renderThemeGrid() {
     themeGrid.innerHTML = "";
+    var isStudio = skinTarget === "studio";
     visibleThemes().forEach(function (t) {
       var chip = document.createElement("button");
       chip.type = "button";
-      chip.className = "theme-chip";
+      chip.className = "theme-chip" + (isStudio ? "" : " phone");
       chip.dataset.id = t.id;
       chip.title = t.name;
       chip.style.background = t.thumb || t.bg;
       var barColor = t.bar || "rgba(255,255,255,0.85)";
-      chip.innerHTML =
-        '<div class="bar"></div><div class="bar short"></div><div class="bar"></div>';
-      chip.querySelectorAll(".bar").forEach(function (b) { b.style.background = barColor; });
+      if (isStudio) {
+        chip.innerHTML =
+          '<div class="bar"></div><div class="bar short"></div><div class="bar"></div>';
+        chip.querySelectorAll(".bar").forEach(function (b) { b.style.background = barColor; });
+      } else {
+        chip.innerHTML =
+          '<div class="avatar"></div><div class="bar title"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>';
+        chip.querySelectorAll(".avatar, .bar").forEach(function (b) { b.style.background = barColor; });
+      }
       chip.addEventListener("click", function () {
         var th = currentTheme();
         th.preset = t.id;

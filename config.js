@@ -20,6 +20,10 @@ window.SITE_CONFIG = {
   },
 
   links: [
+    { type: "heading", title: "我的", level: "parent", defaultCollapsed: false },
+    { type: "link", title: "酒馆", desc: "SillyTavern", url: "http://43.163.26.98:8000/" },
+    { type: "link", title: "言言机", url: "https://momo-phone.pages.dev/phone" },
+
     { type: "heading", title: "中转站官网直达链接", defaultCollapsed: false },
 
     { type: "link", title: "nodex",       url: "https://nodexapi.it.com/sign-up?aff=89NV" },

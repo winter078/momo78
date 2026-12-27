@@ -1145,30 +1145,33 @@
   renderPreview();
 
   // ---------- 编辑视图 ⇄ 分享视图 切换 ----------
-  // 带 ?edit=1（或 #studio）进编辑台；默认对外是纯展示主页
+  // 默认进编辑台；带 ?share=1（或 #share）打开 = 对外纯展示主页
   var params = new URLSearchParams(location.search);
-  var isEdit = params.get("edit") === "1" || location.hash === "#studio";
+  var isShare = params.get("share") === "1" || location.hash === "#share";
   var backBtn = document.getElementById("btn-share-back");
+  var shareTopbar = document.getElementById("share-topbar");
 
   function showStudio() {
     studioView.hidden = false;
     shareView.hidden = true;
     window.scrollTo(0, 0);
   }
-  function showShare() {
+  // external=true：对外分享链接，隐藏整排操作按钮；false：后台里点「分享主页」预览，保留返回/复制
+  function showShare(external) {
     studioView.hidden = true;
     shareView.hidden = false;
+    if (backBtn) backBtn.hidden = !!external;
+    if (shareTopbar) shareTopbar.hidden = !!external;
     window.scrollTo(0, 0);
   }
 
-  // 初始按网址参数决定显示哪套；对外纯展示时隐藏「返回编辑」入口
-  if (isEdit) showStudio(); else showShare();
-  if (backBtn && !isEdit) backBtn.hidden = true;
+  // 初始：分享链接（对外）纯展示并隐藏操作按钮；其余情况进编辑台
+  if (isShare) showShare(true); else showStudio();
 
-  document.getElementById("btn-share-open").addEventListener("click", showShare);
+  document.getElementById("btn-share-open").addEventListener("click", function () { showShare(false); });
   if (backBtn) backBtn.addEventListener("click", showStudio);
   document.getElementById("btn-copy-link").addEventListener("click", function () {
-    var publicUrl = location.origin + location.pathname;
+    var publicUrl = location.origin + location.pathname + "?share=1";
     copyText(publicUrl);
     alert("链接已复制，发给别人打开就是纯展示主页。");
   });

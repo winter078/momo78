@@ -84,7 +84,7 @@ body {
 /* ============ 编辑台：左右分栏 ============ */
 .studio {
   display: grid;
-  grid-template-columns: var(--editor-w, minmax(0, 1.35fr)) 6px minmax(340px, 1fr);
+  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
   grid-template-rows: auto 1fr;
   height: 100vh;
   overflow: hidden;
@@ -95,11 +95,6 @@ body {
 .studio .editor, .studio .preview { background: transparent; }
 .studio .topnav { background: transparent; }
 .studio .preview { background: var(--studio-bg-base); border-left: 1px solid var(--border); }
-
-/* 分栏拖拽条 */
-.splitter { width: 6px; cursor: col-resize; position: relative; background: transparent; flex: 0 0 auto; }
-.splitter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 2px; background: var(--border); border-radius: 2px; transition: background .15s, width .15s; }
-.splitter:hover::after, .splitter.active::after { background: var(--btn-bg); width: 3px; }
 
 /* 顶部导航 */
 .topnav {
@@ -314,7 +309,10 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
   padding: 28px 18px 22px;
   display: flex; flex-direction: column; gap: 20px;
   flex: 1; min-height: 0; overflow-y: auto;
+  /* 预览模拟真机：藏掉滚动条滑块，仍可滚动 */
+  scrollbar-width: none;
 }
+.phone-screen::-webkit-scrollbar { width: 0; height: 0; }
 
 /* 资料区 */
 .profile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
@@ -387,7 +385,6 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 /* ---------- 移动端：单列，预览在上 ---------- */
 @media (max-width: 860px) {
   .studio { grid-template-columns: 1fr; grid-template-rows: none; height: auto; overflow: visible; }
-  .splitter { display: none; }
   .preview { position: static; order: -1; background: transparent; border-left: none; padding: 24px 16px; min-height: auto; overflow: visible; }
   .editor { padding: 8px 16px 40px; overflow: visible; }
   .topnav { padding: 14px 16px 10px; }

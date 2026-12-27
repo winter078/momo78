@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#16181b" />
+  <!-- iOS/Android 加到主屏幕后全屏打开，状态栏透明，网页背景铺到最顶 -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>百宝箱 · 入口集合</title>
 
   <!-- 转发分享卡片：标题、简介、封面图 -->
@@ -22,13 +26,13 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
 
-  <link rel="stylesheet" href="style.css?v=20261228sp" />
+  <link rel="stylesheet" href="style.css?v=20261228fs" />
 </head>
 <body>
 
   <!-- 开屏启动页：满屏白兔，加载完平滑淡出，超时兜底自动撤掉 -->
   <div id="mz-splash" aria-hidden="true">
-    <img class="mz-splash-bg" src="assets/splash.png?v=20261228sp" alt="" />
+    <img class="mz-splash-bg" src="assets/splash.png?v=20261228fs" alt="" />
     <div class="mz-splash-shade"></div>
     <div class="mz-splash-brand">百宝箱</div>
     <div class="mz-splash-bar"><div class="mz-splash-fill"></div></div>
@@ -218,8 +222,8 @@
 
   <script src="config.js?v=20261228sta"></script>
   <script src="assets/qrcode.js"></script>
-  <script src="app.js?v=20261228sp"></script>
-  <script src="version-watch.js?v=20261228sp"></script>
+  <script src="app.js?v=20261228fs"></script>
+  <script src="version-watch.js?v=20261228fs"></script>
   <script>
   (function () {
     var el = document.getElementById('mz-splash');

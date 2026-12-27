@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon.svg" />
 
-  <link rel="stylesheet" href="style.css?v=20261227p" />
+  <link rel="stylesheet" href="style.css?v=20261227q" />
 </head>
 <body>
 
@@ -39,12 +39,16 @@
       <!-- 制作面板 -->
       <section class="panel active-panel" id="panel-make" data-panel="panel-make">
         <div class="profile-row">
-          <div class="avatar" id="ed-avatar">M</div>
+          <div class="avatar-edit">
+            <button type="button" class="avatar" id="ed-avatar" title="更换头像">M</button>
+            <button type="button" class="avatar-edit-badge" id="ed-avatar-clear" title="移除头像" hidden>✕</button>
+          </div>
           <div class="profile-row-main">
             <input class="field" id="ed-name" type="text" placeholder="名字" />
             <input class="field sub" id="ed-bio" type="text" placeholder="一句话简介" />
           </div>
         </div>
+        <input type="file" id="ed-avatar-file" accept="image/*" hidden />
       </section>
 
       <section class="action-row" data-panel="panel-make">
@@ -192,6 +196,6 @@
   </div>
 
   <script src="config.js"></script>
-  <script src="app.js?v=20261227p"></script>
+  <script src="app.js?v=20261227q"></script>
 </body>
 </html>

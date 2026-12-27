@@ -70,7 +70,7 @@ body {
 /* 主页皮肤宿主：手机预览 + 对外分享页共用 */
 #site-skin-host { color: var(--site-text-primary); }
 #site-skin-host .share-view { background: var(--site-bg-base); background-image: var(--site-bg-gradient, none); }
-#site-skin-host .phone, #site-skin-host .share-view .profile,
+#site-skin-host .phone,
 #site-skin-host .link-card {
   background: var(--site-bg-surface);
   color: var(--site-text-primary);
@@ -457,16 +457,25 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 }
 .block-group { display: flex; flex-direction: column; gap: 12px; }
 
-/* 收起态：层叠卡片，第一张完整，后几张只露顶部边缘 */
-.block-group.closed { gap: 0; }
-.block-group.closed .link-card { position: relative; }
-.block-group.closed .link-card:nth-child(2) { margin-top: -64px; transform: scale(1.02); opacity: .5; z-index: 1; }
-.block-group.closed .link-card:nth-child(3) { margin-top: -70px; transform: translateY(12px) scale(1.04); opacity: .32; z-index: 0; }
-.block-group.closed .link-card:nth-child(n+4) { display: none; }
+/* 收起态：层叠卡片，第一张完整，后几张只露细描边空壳 */
+#site-skin-host .block-group.closed { gap: 0; }
+#site-skin-host .block-group.closed .link-card { position: relative; }
+#site-skin-host .block-group.closed .link-card:nth-child(1) { z-index: 2; }
+#site-skin-host .block-group.closed .link-card:nth-child(2) {
+  margin-top: -56px; transform: scale(1.015);
+  background: transparent; box-shadow: none;
+  z-index: 1;
+}
+#site-skin-host .block-group.closed .link-card:nth-child(3) {
+  margin-top: -56px; transform: translateY(6px) scale(1.03);
+  background: transparent; box-shadow: none;
+  z-index: 0;
+}
+#site-skin-host .block-group.closed .link-card:nth-child(n+4) { display: none; }
 /* 后卡只留空壳叠边，隐藏内部图标文字，避免叠影 */
-.block-group.closed .link-card:nth-child(n+2) .link-icon,
-.block-group.closed .link-card:nth-child(n+2) .link-main,
-.block-group.closed .link-card:nth-child(n+2) .link-arrow { visibility: hidden; }
+#site-skin-host .block-group.closed .link-card:nth-child(n+2) .link-icon,
+#site-skin-host .block-group.closed .link-card:nth-child(n+2) .link-main,
+#site-skin-host .block-group.closed .link-card:nth-child(n+2) .link-arrow { visibility: hidden; }
 
 /* 组标题：纯文字行 + 展开/收起箭头，不套卡片圆角背景 */
 .block-heading {

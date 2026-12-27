@@ -1,13 +1,20 @@
 /* ============================================================
  * momo78 · 编辑台逻辑
- * 左栏编辑资料/链接，右栏手机壳实时预览。
- * 数据来自 config.js；本地改动先在内存里渲染预览，
- * 真正落库后面再走配置文件导出/保存。
+ * 左栏分面板（制作 / 外观 / 数据 / 我的），右栏手机壳实时预览。
+ * 数据来自 config.js；本地改动自动存 localStorage，导出后可同步仓库。
  * ============================================================ */
 
 (function () {
   var cfg = window.SITE_CONFIG || { profile: {}, links: [] };
   var STORAGE_KEY = "momo78-state-v1";
+
+  // 主题预设（后续美化包可继续往里加）
+  var THEMES = [
+    { id: "dark",   name: "纯黑",   bg: "#000000", card: "#1c1c1e", cardText: "#f2f2f4" },
+    { id: "light",  name: "浅色",   bg: "#f2f3f7", card: "#ffffff", cardText: "#111214" },
+    { id: "blue",   name: "雾蓝",   bg: "#9dbddb", card: "#ffffff", cardText: "#1c2a3a" },
+    { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", cardText: "#f2f2f4" },
+  ];
 
   function loadState() {
     try {
@@ -25,6 +32,7 @@
       bio: cfg.profile?.bio || "",
       avatar: cfg.profile?.avatar || "",
     },
+    theme: Object.assign({ bg: "", card: "", cardText: "", preset: "dark" }, cfg.theme || {}),
     links: (Array.isArray(cfg.links) ? cfg.links : []).map(function (l) {
       return {
         title: l.title || "",
@@ -39,9 +47,7 @@
   };
 
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
   var edName = document.getElementById("ed-name");
@@ -65,48 +71,113 @@
   edBio.value = state.profile.bio;
 
   edName.addEventListener("input", function () {
-    state.profile.name = edName.value;
-    saveState();
-    renderPreview();
+    state.profile.name = edName.value; saveState(); renderPreview();
   });
   edBio.addEventListener("input", function () {
-    state.profile.bio = edBio.value;
-    saveState();
-    renderPreview();
+    state.profile.bio = edBio.value; saveState(); renderPreview();
   });
 
   document.getElementById("btn-add-link").addEventListener("click", function () {
     state.links.push({ title: "新链接", url: "", desc: "", icon: "", group: "", pin: false, enabled: true });
-    saveState();
-    renderEditor();
-    renderPreview();
+    saveState(); renderEditor(); renderPreview();
   });
 
+  // ---------- 顶部面板切换 ----------
+  var tabs = document.querySelectorAll(".topnav-tabs .tab");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var target = tab.getAttribute("data-panel");
+      tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
+      document.querySelectorAll(".editor [data-panel]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-panel") !== target;
+      });
+    });
+  });
+
+  // ---------- 外观：主题预设 + 颜色 ----------
+  var themeGrid = document.getElementById("theme-grid");
+  var optBg = document.getElementById("opt-bg");
+  var optCard = document.getElementById("opt-card");
+  var optCardText = document.getElementById("opt-card-text");
+  var optBgHex = document.getElementById("opt-bg-hex");
+  var optCardHex = document.getElementById("opt-card-hex");
+  var optCardTextHex = document.getElementById("opt-card-text-hex");
+
+  THEMES.forEach(function (t) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "theme-chip" + (state.theme.preset === t.id ? " active" : "");
+    chip.dataset.id = t.id;
+    chip.style.background = t.bg;
+    chip.innerHTML = '<div class="bar"></div><div class="bar short"></div><div class="bar"></div>';
+    chip.addEventListener("click", function () {
+      state.theme.preset = t.id;
+      state.theme.bg = t.bg; state.theme.card = t.card; state.theme.cardText = t.cardText;
+      saveState(); applyTheme(); renderEditor(); renderPreview();
+    });
+    themeGrid.appendChild(chip);
+  });
+
+  function bindColor(colorEl, hexEl, key) {
+    colorEl.addEventListener("input", function () {
+      state.theme[key] = colorEl.value; hexEl.value = colorEl.value;
+      state.theme.preset = "custom"; saveState(); applyTheme(); renderPreview();
+    });
+    hexEl.addEventListener("input", function () {
+      var v = hexEl.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) { state.theme[key] = v; colorEl.value = v; saveState(); applyTheme(); renderPreview(); }
+    });
+  }
+  bindColor(optBg, optBgHex, "bg");
+  bindColor(optCard, optCardHex, "card");
+  bindColor(optCardText, optCardTextHex, "cardText");
+
+  function applyTheme() {
+    var t = state.theme;
+    if (t.bg) document.documentElement.style.setProperty("--bg-base", t.bg);
+    if (t.card) document.documentElement.style.setProperty("--bg-surface", t.card);
+    if (t.cardText) document.documentElement.style.setProperty("--text-primary", t.cardText);
+    optBg.value = t.bg || "#000000"; optBgHex.value = t.bg || "#000000";
+    optCard.value = t.card || "#1c1c1e"; optCardHex.value = t.card || "#1c1c1e";
+    optCardText.value = t.cardText || "#f2f2f4"; optCardTextHex.value = t.cardText || "#f2f2f4";
+  }
+
+  // ---------- 导出 / 导入 ----------
   document.getElementById("btn-export-config").addEventListener("click", function () {
     var cleanLinks = state.links.map(function (l) {
       return {
-        title: l.title,
-        url: l.url,
-        desc: l.desc || "",
-        icon: l.icon || "",
-        group: l.group || "",
-        pin: !!l.pin,
-        enabled: l.enabled !== false,
+        title: l.title, url: l.url, desc: l.desc || "", icon: l.icon || "",
+        group: l.group || "", pin: !!l.pin, enabled: l.enabled !== false,
       };
     });
-    var out = {
-      profile: {
-        name: state.profile.name,
-        bio: state.profile.bio,
-        avatar: state.profile.avatar || "",
-      },
-      links: cleanLinks,
-    };
+    var out = { profile: state.profile, theme: state.theme, links: cleanLinks };
     var text = "window.SITE_CONFIG = " + JSON.stringify(out, null, 2) + ";\n";
     copyText(text);
     alert("配置已复制，把这段内容发给助手，就能同步到线上主页。");
   });
 
+  var importFile = document.getElementById("import-file");
+  document.getElementById("btn-import-config").addEventListener("click", function () { importFile.click(); });
+  importFile.addEventListener("change", function () {
+    var f = importFile.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var raw = String(reader.result);
+        var json = raw.replace(/^\s*window\.SITE_CONFIG\s*=\s*/, "").replace(/;\s*$/, "");
+        var obj = JSON.parse(json);
+        if (obj.profile) state.profile = Object.assign(state.profile, obj.profile);
+        if (obj.theme) state.theme = Object.assign(state.theme, obj.theme);
+        if (Array.isArray(obj.links)) state.links = obj.links;
+        saveState(); applyTheme(); renderEditor(); renderPreview();
+        alert("配置已导入到本机草稿。");
+      } catch (e) { alert("导入失败：文件格式不对。"); }
+    };
+    reader.readAsText(f);
+  });
+
+  // ---------- 后台链接卡片渲染 ----------
   function renderEditor() {
     linkList.innerHTML = "";
     state.links.forEach(function (link, i) {
@@ -198,6 +269,7 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
   }
 
+  // ---------- 右侧手机预览渲染 ----------
   function renderPreview() {
     pvName.textContent = state.profile.name || "未命名";
     pvBio.textContent = state.profile.bio || "";
@@ -215,7 +287,6 @@
 
     var links = state.links.filter(function (l) { return l.enabled; });
     pvLinks.innerHTML = "";
-
     if (!links.length) {
       pvLinks.innerHTML = '<div class="empty">还没有启用的入口</div>';
     } else {
@@ -299,9 +370,11 @@
     return a;
   }
 
+  applyTheme();
   renderEditor();
   renderPreview();
 
+  // ---------- 编辑视图 ⇄ 分享视图 切换 ----------
   document.getElementById("btn-share-open").addEventListener("click", function () {
     studioView.hidden = true;
     shareView.hidden = false;

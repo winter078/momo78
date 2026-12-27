@@ -130,13 +130,17 @@
 
   // 皮肤切换：后台 / 主页
   var skinTabs = document.querySelectorAll(".skin-tab");
+  function syncSkinTabs() {
+    skinTabs.forEach(function (t) { t.classList.toggle("active", t.dataset.target === skinTarget); });
+  }
   skinTabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       skinTarget = tab.getAttribute("data-target");
-      skinTabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
+      syncSkinTabs();
       applyTheme();
     });
   });
+  syncSkinTabs();
 
   THEMES.forEach(function (t) {
     var chip = document.createElement("button");
@@ -347,10 +351,22 @@
   function applyStudioTheme() {
     // 后台壳子走 --studio- 前缀，不污染主页变量
     setThemeVars(document.documentElement, state.themeStudio, "--studio-");
+    // 镜像到通用变量：给还没单独拆分的后台元素（链接卡片、开关、工具条、标题）兜底，
+    // 避免后台换皮肤时这些元素不跟随；主页元素都有 #site-skin-host 专属规则，不受影响
+    var t = state.themeStudio;
+    if (t.bg) document.documentElement.style.setProperty("--bg-base", t.bg);
+    if (t.card) document.documentElement.style.setProperty("--bg-surface", t.card);
+    if (t.field) document.documentElement.style.setProperty("--field", t.field);
+    if (t.cardText) document.documentElement.style.setProperty("--text-primary", t.cardText);
+    if (t.btn) document.documentElement.style.setProperty("--btn-bg", t.btn);
+    if (t.btnText) document.documentElement.style.setProperty("--btn-text", t.btnText);
   }
   function applySiteTheme() {
     // 主页预览 + 对外分享页走 --site- 前缀，独立成一套
     setThemeVars(siteSkinHost, state.themeSite, "--site-");
+    // body 在宿主之外（左右留白边），也要跟随主页底色，避免残留后台/深色框
+    document.documentElement.style.setProperty("--site-bg-base", state.themeSite.bg || "#16181b");
+    document.documentElement.style.setProperty("--site-text-primary", state.themeSite.cardText || "#f2f2f4");
   }
 
   // 改动皮肤后实时重套到对应区域

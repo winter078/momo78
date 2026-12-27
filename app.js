@@ -10,9 +10,9 @@
 
   // 主题预设（后续美化包可继续往里加）
   var THEMES = [
-    { id: "light",  name: "浅色",   bg: "#eceef1", card: "#f7f8fa", cardText: "#1c1d20", btn: "#007aff", btnText: "#ffffff" },
-    { id: "blue",   name: "雾蓝",   bg: "#c3d6e8", card: "#f7f8fa", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff" },
-    { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff" },
+    { id: "light",  name: "浅色",   bg: "#eceef1", card: "#f7f8fa", field: "#e2e5ea", cardText: "#1c1d20", btn: "#007aff", btnText: "#ffffff" },
+    { id: "blue",   name: "雾蓝",   bg: "#c3d6e8", card: "#f7f8fa", field: "#d8e4ef", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff" },
+    { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", field: "#3a3a3c", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff" },
   ];
 
   function loadState() {
@@ -31,7 +31,7 @@
       bio: cfg.profile?.bio || "",
       avatar: cfg.profile?.avatar || "",
     },
-    theme: Object.assign({ bg: "#16181b", card: "#2c2c2e", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", preset: "ink" }, cfg.theme || {}),
+    theme: Object.assign({ bg: "#16181b", card: "#2c2c2e", field: "#3a3a3c", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", preset: "ink" }, cfg.theme || {}),
     links: (Array.isArray(cfg.links) ? cfg.links : []).map(function (l) {
       return {
         title: l.title || "",
@@ -115,7 +115,7 @@
     chip.innerHTML = '<div class="bar"></div><div class="bar short"></div><div class="bar"></div>';
     chip.addEventListener("click", function () {
       state.theme.preset = t.id;
-      state.theme.bg = t.bg; state.theme.card = t.card; state.theme.cardText = t.cardText;
+      state.theme.bg = t.bg; state.theme.card = t.card; state.theme.field = t.field; state.theme.cardText = t.cardText;
       state.theme.btn = t.btn; state.theme.btnText = t.btnText;
       saveState(); applyTheme(); renderEditor(); renderPreview();
     });
@@ -142,6 +142,7 @@
     var t = state.theme;
     if (t.bg) document.documentElement.style.setProperty("--bg-base", t.bg);
     if (t.card) document.documentElement.style.setProperty("--bg-surface", t.card);
+    if (t.field) document.documentElement.style.setProperty("--field", t.field);
     if (t.cardText) document.documentElement.style.setProperty("--text-primary", t.cardText);
     if (t.btn) document.documentElement.style.setProperty("--btn-bg", t.btn);
     if (t.btnText) document.documentElement.style.setProperty("--btn-text", t.btnText);
@@ -150,6 +151,10 @@
     optCardText.value = t.cardText || "#f2f2f4"; optCardTextHex.value = t.cardText || "#f2f2f4";
     optBtn.value = t.btn || "#0a84ff"; optBtnHex.value = t.btn || "#0a84ff";
     optBtnText.value = t.btnText || "#ffffff"; optBtnTextHex.value = t.btnText || "#ffffff";
+    // 刷新预设选中描边：只点亮当前预设那枚
+    document.querySelectorAll("#theme-grid .theme-chip").forEach(function (c) {
+      c.classList.toggle("active", c.dataset.id === state.theme.preset);
+    });
   }
 
   // ---------- 导出 / 导入 ----------

@@ -5,7 +5,6 @@
 
 :root {
   --accent: #007aff;
-
   --bg-base: #f2f3f7;
   --bg-surface: #ffffff;
   --bg-elevated: #f5f6f8;
@@ -49,35 +48,39 @@ body {
   line-height: 1.5;
 }
 
-/* ============ 编辑台：左右分栏 ============ */
 .studio {
   display: grid;
   grid-template-columns: minmax(340px, 460px) 1fr;
   gap: 28px;
   max-width: 1080px;
   margin: 0 auto;
-  padding: max(24px, env(safe-area-inset-top)) 24px 40px;
+  padding: max(20px, env(safe-area-inset-top)) 20px 40px;
   min-height: 100vh;
   align-items: start;
 }
 
-/* 顶部工具条 */
-.topbar {
+.topnav {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 20px;
+  padding: 6px 0 2px;
 }
-.topbar-title { font-size: 17px; font-weight: 700; }
-.topbar-share { flex: 0 0 auto; }
+.topnav-brand { font-size: 22px; font-weight: 800; color: var(--accent); }
+.topnav-tabs { display: flex; gap: 4px; flex: 1; }
+.tab {
+  border: none; background: transparent; color: var(--text-secondary);
+  font-size: 16px; font-weight: 500; padding: 9px 14px; border-radius: 12px;
+  cursor: pointer;
+}
+.tab.active { color: var(--text-primary); font-weight: 700; }
+.topnav-share { flex: 0 0 auto; }
 
-/* 按钮 */
 .primary-btn {
   border: none; border-radius: var(--radius-md);
   background: var(--accent); color: #fff;
   font-size: 16px; font-weight: 600;
-  padding: 13px 20px; cursor: pointer;
+  padding: 12px 20px; cursor: pointer;
   touch-action: manipulation;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
 }
@@ -93,7 +96,6 @@ body {
 .ghost-btn:active { opacity: 0.8; }
 .ghost-btn.wide { width: 100%; }
 
-/* ---------- 左栏编辑器 ---------- */
 .editor { display: flex; flex-direction: column; gap: 16px; }
 
 .panel {
@@ -103,8 +105,9 @@ body {
   box-shadow: var(--shadow);
   padding: 18px;
 }
+.panel-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; }
+.panel-hint { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
 
-/* 资料卡 */
 .profile-row { display: flex; align-items: center; gap: 14px; }
 .avatar {
   width: 64px; height: 64px; border-radius: 50%;
@@ -116,7 +119,6 @@ body {
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
 .profile-row-main { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
-/* 输入框：浅灰填充块，无外框 */
 .field {
   width: 100%;
   border: none; background: var(--field);
@@ -126,11 +128,9 @@ body {
 .field::placeholder { color: var(--text-muted); }
 .field.sub { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
 
-/* 操作行 */
 .action-row { display: flex; gap: 12px; }
 .action-row .primary-btn { flex: 1; }
 
-/* 后台链接卡片 */
 .link-card-edit {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -144,7 +144,6 @@ body {
 .drag-handle { color: var(--text-muted); cursor: grab; font-size: 18px; flex-shrink: 0; }
 .link-edit-fields { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
-/* 开关 */
 .switch { position: relative; width: 48px; height: 28px; flex-shrink: 0; }
 .switch input { opacity: 0; width: 0; height: 0; }
 .switch .track {
@@ -160,7 +159,6 @@ body {
 .switch input:checked + .track { background: var(--accent); }
 .switch input:checked + .track::before { transform: translateX(20px); }
 
-/* 卡片底部小工具条 */
 .link-edit-tools { display: flex; align-items: center; gap: 16px; }
 .link-edit-tools .tool {
   cursor: pointer; background: none; border: none;
@@ -171,7 +169,37 @@ body {
 
 .studio-footer { text-align: center; font-size: 13px; color: var(--text-muted); padding-top: 4px; }
 
-/* ---------- 右栏手机预览 ---------- */
+.theme-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 18px;
+}
+.theme-chip {
+  height: 74px; border-radius: 14px; border: 1px solid var(--border);
+  cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+  background: var(--bg-elevated);
+}
+.theme-chip.active { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-chip .bar { height: 10px; border-radius: 6px; background: var(--bg-surface); }
+.theme-chip .bar.short { width: 70%; }
+
+.theme-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.field-label { width: 96px; font-size: 14px; color: var(--text-secondary); flex-shrink: 0; }
+.color-field { display: flex; align-items: center; gap: 10px; flex: 1; }
+.color-field input[type="color"] {
+  width: 36px; height: 36px; border: none; border-radius: 10px;
+  background: none; cursor: pointer; padding: 0;
+}
+.color-hex { flex: 1; }
+
+.me-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-top: 0.5px solid var(--separator);
+  font-size: 14px;
+}
+.me-row:first-of-type { border-top: none; }
+.me-row span:first-child { color: var(--text-secondary); }
+.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+
 .preview { display: flex; justify-content: center; position: sticky; top: 24px; }
 
 .phone {
@@ -190,13 +218,11 @@ body {
   min-height: 600px;
 }
 
-/* 资料区 */
 .profile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .profile .avatar { width: 84px; height: 84px; font-size: 32px; }
 .profile-name { font-size: 26px; font-weight: 700; letter-spacing: 0.2px; }
 .profile-bio { font-size: 15px; color: var(--text-secondary); max-width: 280px; }
 
-/* 链接列表 */
 .links { display: flex; flex-direction: column; gap: 16px; }
 .group-title { font-size: 13px; font-weight: 600; color: var(--text-muted); padding: 0 6px; }
 .card-list { display: flex; flex-direction: column; gap: 12px; }
@@ -226,17 +252,15 @@ body {
 
 .footer { text-align: center; font-size: 12px; color: var(--text-muted); padding-top: 4px; }
 
-/* ============ 分享展示页（纯对外） ============ */
 .share-view {
   max-width: 480px; margin: 0 auto;
   padding: max(24px, env(safe-area-inset-top)) 20px 40px;
   display: flex; flex-direction: column; gap: 24px;
 }
-.studio[hidden], .share-view[hidden] { display: none !important; }
+.studio[hidden], .share-view[hidden], .editor [data-panel][hidden] { display: none !important; }
 
 .share-topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-/* ---------- 移动端：单列，预览在上 ---------- */
 @media (max-width: 860px) {
   .studio { grid-template-columns: 1fr; }
   .preview { position: static; order: -1; }

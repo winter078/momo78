@@ -3,11 +3,13 @@
  * ------------------------------------------------------------
  * 以后增删内容，优先在本机编辑台操作，导出配置后同步本文件。
  * 块类型 type：
- *   link    链接直达：title 标题 / url 跳转地址 / desc 备注 / icon 图标
- *   heading 组标题：title 小标题
+ *   link    链接直达：title 标题 / url 跳转地址 / desc 备注 / icon 图标(emoji) / pin 置顶
+ *   heading 组标题：title 小标题 / defaultCollapsed 默认收起
  *   divider 分割线：无额外字段
  *   text    文本块：text 一段文字（可换行）
  *   copy    可复制文本：title 说明 / text 要复制的内容
+ *   banner  横幅图：image 封面图 / text 横幅上的文字
+ *   qrcode  二维码：title 说明文字 / text 扫码跳转链接（留空 = 当前主页）
  * 这里不写死任何具体站点用途，全部由你自己填。
  * ============================================================ */
 

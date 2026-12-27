@@ -611,13 +611,13 @@
           renderEditor();
         }));
       }
-      if (block.type === "copy") {
-        tools.appendChild(toolBtn("⧉", "复制内容", function () { copyText(block.text); }));
-      }
-
       var spacer = document.createElement("span");
       spacer.className = "spacer";
       tools.appendChild(spacer);
+
+      if (block.type === "copy") {
+        tools.appendChild(toolBtn("⧉", "复制内容", function () { copyText(block.text); }));
+      }
 
       tools.appendChild(toolBtn("📋", "复制卡片", function () {
         state.links.splice(i + 1, 0, Object.assign({}, block));

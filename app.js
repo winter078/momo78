@@ -7,6 +7,8 @@
 (function () {
   var cfg = window.SITE_CONFIG || { profile: {}, links: [] };
   var STORAGE_KEY = "momo78-state-v1";
+  // 草稿结构版本号：升级后旧草稿自动失效，回退到 config.js 正式清单，避免旧空草稿压住新配置
+  var STATE_VERSION = 2;
 
   // 主题预设（后续美化包可继续往里加）
   var THEMES = [
@@ -21,7 +23,10 @@
   function loadState() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed._v === STATE_VERSION) return parsed;
+      }
     } catch (e) {}
     return null;
   }
@@ -101,7 +106,7 @@
   }
 
   function saveState() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try { state._v = STATE_VERSION; localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
   // ---------- DOM 引用 ----------

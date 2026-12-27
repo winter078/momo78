@@ -84,9 +84,10 @@ body {
 /* ============ 编辑台：左右分栏 ============ */
 .studio {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
-  gap: 0;
-  min-height: 100vh;
+  grid-template-columns: var(--editor-w, minmax(0, 1.35fr)) 6px minmax(340px, 1fr);
+  grid-template-rows: auto 1fr;
+  height: 100vh;
+  overflow: hidden;
   align-items: stretch;
   color: var(--studio-text-primary);
   background: var(--studio-bg-base);
@@ -94,6 +95,11 @@ body {
 .studio .editor, .studio .preview { background: transparent; }
 .studio .topnav { background: transparent; }
 .studio .preview { background: var(--studio-bg-base); border-left: 1px solid var(--border); }
+
+/* 分栏拖拽条 */
+.splitter { width: 6px; cursor: col-resize; position: relative; background: transparent; flex: 0 0 auto; }
+.splitter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 2px; background: var(--border); border-radius: 2px; transition: background .15s, width .15s; }
+.splitter:hover::after, .splitter.active::after { background: var(--btn-bg); width: 3px; }
 
 /* 顶部导航 */
 .topnav {
@@ -137,7 +143,7 @@ body {
 .ghost-btn.wide { width: 100%; }
 
 /* ---------- 左栏编辑器 ---------- */
-.editor { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px 24px 40px; }
+.editor { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px 24px 40px; overflow-y: auto; min-height: 0; min-width: 0; }
 
 .panel {
   background: var(--bg-surface);
@@ -291,22 +297,23 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
 
 /* ---------- 右栏手机预览 ---------- */
-.preview { display: flex; justify-content: center; align-items: flex-start; padding: 32px 24px; position: sticky; top: 0; min-height: 100vh; }
+.preview { display: flex; justify-content: center; align-items: stretch; padding: 32px 24px; overflow: hidden; min-height: 0; min-width: 0; }
 
 .phone {
-  width: 366px; max-width: 100%;
+  width: 366px; max-width: 100%; height: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 44px;
   box-shadow: var(--shadow);
   padding: 14px;
+  display: flex; flex-direction: column;
 }
 .phone-screen {
   background: var(--bg-base);
   border-radius: 30px;
   padding: 28px 18px 22px;
   display: flex; flex-direction: column; gap: 20px;
-  min-height: 720px;
+  flex: 1; min-height: 0; overflow-y: auto;
 }
 
 /* 资料区 */
@@ -379,11 +386,13 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 
 /* ---------- 移动端：单列，预览在上 ---------- */
 @media (max-width: 860px) {
-  .studio { grid-template-columns: 1fr; }
-  .preview { position: static; order: -1; background: transparent; border-left: none; padding: 24px 16px; min-height: auto; }
-  .editor { padding: 8px 16px 40px; }
+  .studio { grid-template-columns: 1fr; grid-template-rows: none; height: auto; overflow: visible; }
+  .splitter { display: none; }
+  .preview { position: static; order: -1; background: transparent; border-left: none; padding: 24px 16px; min-height: auto; overflow: visible; }
+  .editor { padding: 8px 16px 40px; overflow: visible; }
   .topnav { padding: 14px 16px 10px; }
-  .phone { width: 100%; }
+  .phone { width: 100%; height: auto; }
+  .phone-screen { height: auto; min-height: 720px; overflow: visible; }
 }
 
 /* ---------- 后台：多行文本 / 类型提示 ---------- */

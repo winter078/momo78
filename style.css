@@ -457,23 +457,19 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 }
 .block-group { display: flex; flex-direction: column; gap: 12px; }
 
-/* 收起态：第一张完整，后两张叠在下方只露窄边，形成一叠卡片的厚度感 */
+/* 收起态：第一张完整，后两张收成恒定窄边叠在下方，形成一叠卡片的厚度感；
+   后卡自身高度固定，不随内容长短撑高，避免窄屏长备注把后卡撑高、露出整块空卡 */
 #site-skin-host .block-group.closed { gap: 0; }
 #site-skin-host .block-group.closed .link-card { position: relative; }
 #site-skin-host .block-group.closed .link-card:nth-child(1) { z-index: 3; }
-#site-skin-host .block-group.closed .link-card:nth-child(2) {
-  margin-top: -70px; transform: translate(5px, 0);
-  background: var(--site-bg-surface); box-shadow: none; z-index: 2;
+#site-skin-host .block-group.closed .link-card:nth-child(n+2) {
+  height: 10px; padding: 0; overflow: hidden;
+  background: var(--site-bg-surface); box-shadow: none;
 }
-#site-skin-host .block-group.closed .link-card:nth-child(3) {
-  margin-top: -70px; transform: translate(10px, 0);
-  background: var(--site-bg-surface); box-shadow: none; z-index: 1;
-}
+#site-skin-host .block-group.closed .link-card:nth-child(n+2) > * { display: none; }
+#site-skin-host .block-group.closed .link-card:nth-child(2) { margin-top: -4px; transform: translate(5px, 0); z-index: 2; }
+#site-skin-host .block-group.closed .link-card:nth-child(3) { margin-top: -4px; transform: translate(10px, 0); z-index: 1; }
 #site-skin-host .block-group.closed .link-card:nth-child(n+4) { display: none; }
-/* 后卡只留叠边，隐藏内部图标文字，避免叠影 */
-#site-skin-host .block-group.closed .link-card:nth-child(n+2) .link-icon,
-#site-skin-host .block-group.closed .link-card:nth-child(n+2) .link-main,
-#site-skin-host .block-group.closed .link-card:nth-child(n+2) .link-arrow { visibility: hidden; }
 
 /* 组标题：纯文字行 + 展开/收起箭头，不套卡片圆角背景 */
 .block-heading {

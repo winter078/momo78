@@ -436,3 +436,35 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 .block-copy-label { font-size: 13px; color: var(--site-text-primary); opacity: 0.66; }
 .block-copy-value { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .block-copy-icon { position: absolute; right: 16px; top: 16px; color: var(--text-muted); font-size: 16px; }
+
+/* ---------- 后台搜索框 ---------- */
+.search-box { position: relative; display: flex; align-items: center; }
+.search-icon { position: absolute; left: 13px; color: var(--text-muted); font-size: 14px; pointer-events: none; }
+.search-box .field { padding-left: 38px; }
+
+/* ---------- 导入查重浮层 ---------- */
+.dedupe-hint { font-size: 13px; color: var(--text-secondary); padding: 0 18px 10px; }
+.dedupe-list {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 0 18px 16px; max-height: 260px; overflow-y: auto;
+}
+.dedupe-item {
+  background: var(--studio-field); border-radius: 14px;
+  padding: 11px 13px; display: flex; flex-direction: column; gap: 6px;
+}
+.dedupe-line { display: flex; align-items: center; gap: 8px; font-size: 13px; min-width: 0; }
+.dedupe-tag {
+  flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px;
+  background: var(--studio-bg-surface); color: var(--studio-text-primary); opacity: 0.8;
+}
+.dedupe-tag.incoming { color: var(--studio-btn-bg); }
+.dedupe-name {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--studio-text-primary);
+}
+.dedupe-url {
+  flex-shrink: 0; font-size: 11px; color: var(--text-muted);
+  max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dedupe-actions { display: flex; gap: 10px; padding: 0 18px 18px; }
+.dedupe-actions .ghost-btn, .dedupe-actions .primary-btn { flex: 1; }

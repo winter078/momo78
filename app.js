@@ -45,6 +45,7 @@
         title: l.title || "",
         url: l.url || "",
         desc: l.desc || "",
+        remark: l.remark || "",
         icon: l.icon || "",
         group: l.group || "",
         pin: !!l.pin,
@@ -264,7 +265,7 @@
     var cleanLinks = state.links.map(function (l) {
       return {
         type: l.type || "link",
-        title: l.title || "", url: l.url || "", desc: l.desc || "", icon: l.icon || "",
+        title: l.title || "", url: l.url || "", desc: l.desc || "", remark: l.remark || "", icon: l.icon || "",
         group: l.group || "", pin: !!l.pin, text: l.text || "",
         defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
       };
@@ -303,7 +304,7 @@
   function normalizeImportBlock(l) {
     return {
       type: l.type || "link",
-      title: l.title || "", url: l.url || "", desc: l.desc || "", icon: l.icon || "",
+      title: l.title || "", url: l.url || "", desc: l.desc || "", remark: l.remark || "", icon: l.icon || "",
       group: l.group || "", pin: !!l.pin, text: l.text || "",
       defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
     };
@@ -427,7 +428,7 @@
   var dragIndex = -1;
 
   function blockMatch(b, q) {
-    var hay = [b.title, b.url, b.desc, b.text, b.group].join(" ").toLowerCase();
+    var hay = [b.title, b.url, b.desc, b.remark, b.text, b.group].join(" ").toLowerCase();
     return hay.indexOf(q) >= 0;
   }
 
@@ -514,6 +515,10 @@
       if (block.type === "link") {
         tools.appendChild(toolBtn("↗", "访问", function () { if (block.url) window.open(block.url, "_blank"); }));
         tools.appendChild(toolBtn("⧉", "复制链接", function () { copyText(block.url); }));
+        tools.appendChild(toolBtn("＋", "添加说明或备注", function () {
+          block._menuOpen = !block._menuOpen;
+          renderEditor();
+        }));
       }
       if (block.type === "copy") {
         tools.appendChild(toolBtn("⧉", "复制内容", function () { copyText(block.text); }));
@@ -533,6 +538,26 @@
       }));
 
       card.appendChild(top);
+
+      // 链接卡片：说明简介 / 备注 按需添加菜单
+      if (block.type === "link") {
+        var descOn = block.showDesc || block.desc;
+        var remarkOn = block.showRemark || block.remark;
+        if (block._menuOpen && (!descOn || !remarkOn)) {
+          var menu = document.createElement("div");
+          menu.className = "field-add-menu";
+          if (!descOn) menu.appendChild(menuItem("说明简介", function () {
+            block.showDesc = true; block._menuOpen = false;
+            saveState(); renderEditor(); renderPreview();
+          }));
+          if (!remarkOn) menu.appendChild(menuItem("备注", function () {
+            block.showRemark = true; block._menuOpen = false;
+            saveState(); renderEditor(); renderPreview();
+          }));
+          card.appendChild(menu);
+        }
+      }
+
       card.appendChild(tools);
       linkList.appendChild(card);
     });
@@ -617,6 +642,27 @@
       urlInput.addEventListener("input", function () { block.url = urlInput.value; saveState(); renderPreview(); });
       fields.appendChild(titleInput);
       fields.appendChild(urlInput);
+
+      // 说明简介（按需展开，已填过则保留）
+      if (block.showDesc || block.desc) {
+        var descInput = document.createElement("input");
+        descInput.className = "field";
+        descInput.type = "text";
+        descInput.value = block.desc || "";
+        descInput.placeholder = "说明简介（显示在标题下方）";
+        descInput.addEventListener("input", function () { block.desc = descInput.value; saveState(); renderPreview(); });
+        fields.appendChild(descInput);
+      }
+      // 备注（按需展开，已填过则保留）
+      if (block.showRemark || block.remark) {
+        var remarkInput = document.createElement("input");
+        remarkInput.className = "field";
+        remarkInput.type = "text";
+        remarkInput.value = block.remark || "";
+        remarkInput.placeholder = "备注（次要补充信息）";
+        remarkInput.addEventListener("input", function () { block.remark = remarkInput.value; saveState(); renderPreview(); });
+        fields.appendChild(remarkInput);
+      }
     }
   }
 
@@ -626,6 +672,15 @@
     b.type = "button";
     b.textContent = icon;
     b.title = label;
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function menuItem(label, onClick) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "field-add-item";
+    b.textContent = "＋ " + label;
     b.addEventListener("click", onClick);
     return b;
   }
@@ -830,6 +885,12 @@
       d.className = "link-desc";
       d.textContent = link.desc;
       main.appendChild(d);
+    }
+    if (link.remark) {
+      var r = document.createElement("div");
+      r.className = "link-remark";
+      r.textContent = link.remark;
+      main.appendChild(r);
     }
 
     var arrow = document.createElement("div");

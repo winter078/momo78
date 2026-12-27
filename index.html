@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
   <title>芷 · 入口集合</title>
+
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon.svg" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
+  <!-- ============ 编辑台：顶部导航 + 左面板 + 右手机预览 ============ -->
   <div class="studio" id="studio-view">
+
+    <!-- 顶部导航 -->
     <nav class="topnav">
       <div class="topnav-brand">◈</div>
       <div class="topnav-tabs" role="tablist">
@@ -23,7 +29,11 @@
         <button class="primary-btn" type="button" id="btn-share-open">分享主页</button>
       </div>
     </nav>
+
+    <!-- 左栏：面板区 -->
     <aside class="editor" id="editor">
+
+      <!-- 制作面板 -->
       <section class="panel active-panel" id="panel-make" data-panel="panel-make">
         <div class="profile-row">
           <div class="avatar" id="ed-avatar">M</div>
@@ -33,10 +43,14 @@
           </div>
         </div>
       </section>
+
       <section class="action-row" data-panel="panel-make">
         <button class="primary-btn" type="button" id="btn-add-link">＋ 添加链接</button>
       </section>
+
       <section class="panel" id="link-list" aria-live="polite" data-panel="panel-make"></section>
+
+      <!-- 外观面板 -->
       <section class="panel" id="panel-appearance" data-panel="panel-appearance" hidden>
         <h3 class="panel-title">主题预设</h3>
         <div class="theme-grid" id="theme-grid"></div>
@@ -48,20 +62,36 @@
           </div>
         </div>
         <div class="theme-row">
-          <label class="field-label">按钮背景色</label>
+          <label class="field-label">卡片颜色</label>
           <div class="color-field">
             <input type="color" id="opt-card" />
             <input class="field color-hex" id="opt-card-hex" type="text" />
           </div>
         </div>
         <div class="theme-row">
-          <label class="field-label">按钮文字色</label>
+          <label class="field-label">卡片文字色</label>
           <div class="color-field">
             <input type="color" id="opt-card-text" />
             <input class="field color-hex" id="opt-card-text-hex" type="text" />
           </div>
         </div>
+        <div class="theme-row">
+          <label class="field-label">按钮背景色</label>
+          <div class="color-field">
+            <input type="color" id="opt-btn" />
+            <input class="field color-hex" id="opt-btn-hex" type="text" />
+          </div>
+        </div>
+        <div class="theme-row">
+          <label class="field-label">按钮文字色</label>
+          <div class="color-field">
+            <input type="color" id="opt-btn-text" />
+            <input class="field color-hex" id="opt-btn-text-hex" type="text" />
+          </div>
+        </div>
       </section>
+
+      <!-- 数据面板 -->
       <section class="panel" id="panel-data" data-panel="panel-data" hidden>
         <h3 class="panel-title">备份与导出</h3>
         <p class="panel-hint">改动自动保存在本机浏览器；正式对外前可导出配置发给助手同步到仓库。</p>
@@ -71,16 +101,21 @@
           <input type="file" id="import-file" accept=".json,.js" hidden />
         </div>
       </section>
+
+      <!-- 我的面板 -->
       <section class="panel" id="panel-me" data-panel="panel-me" hidden>
         <h3 class="panel-title">关于</h3>
         <p class="panel-hint">这是你自己托管的入口集合页，数据存在你自己的仓库，不经过第三方聚链平台。</p>
         <div class="me-row"><span>仓库</span><span>winter078 / momo78</span></div>
         <div class="me-row"><span>分享链接</span><span class="mono" id="me-url">winter078.github.io/momo78</span></div>
       </section>
+
       <footer class="studio-footer" data-panel="panel-make">
         <span>改动自动保存在本机 · 刷新不丢 · 不经过第三方平台</span>
       </footer>
     </aside>
+
+    <!-- 右栏：手机实时预览 -->
     <aside class="preview" id="preview">
       <div class="phone">
         <div class="phone-screen" id="phone-screen">
@@ -95,19 +130,25 @@
       </div>
     </aside>
   </div>
+
+  <!-- ============ 分享视图（纯展示，只看主页） ============ -->
   <main class="share-view" id="share-view" hidden>
     <div class="share-topbar">
       <button class="ghost-btn" type="button" id="btn-share-back">‹ 返回编辑</button>
       <button class="primary-btn" type="button" id="btn-copy-link">复制链接</button>
     </div>
+
     <header class="profile">
       <div class="avatar" id="sv-avatar"></div>
       <h1 class="profile-name" id="sv-name"></h1>
       <p class="profile-bio" id="sv-bio"></p>
     </header>
+
     <section class="links" id="sv-links" aria-live="polite"></section>
+
     <footer class="footer"><span>自己托管 · 不经过第三方聚链平台</span></footer>
   </main>
+
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>

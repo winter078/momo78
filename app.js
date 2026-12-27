@@ -1103,6 +1103,7 @@
     a.className = "link-card";
     a.href = link.url || "#";
     a.rel = "noopener noreferrer";
+    if (link.url) a.target = "_blank";
 
     var icon = document.createElement("div");
     icon.className = "link-icon";
@@ -1144,19 +1145,31 @@
   renderPreview();
 
   // ---------- 编辑视图 ⇄ 分享视图 切换 ----------
-  document.getElementById("btn-share-open").addEventListener("click", function () {
+  // 带 ?edit=1（或 #studio）进编辑台；默认对外是纯展示主页
+  var params = new URLSearchParams(location.search);
+  var isEdit = params.get("edit") === "1" || location.hash === "#studio";
+  var backBtn = document.getElementById("btn-share-back");
+
+  function showStudio() {
+    studioView.hidden = false;
+    shareView.hidden = true;
+    window.scrollTo(0, 0);
+  }
+  function showShare() {
     studioView.hidden = true;
     shareView.hidden = false;
     window.scrollTo(0, 0);
-  });
-  document.getElementById("btn-share-back").addEventListener("click", function () {
-    shareView.hidden = true;
-    studioView.hidden = false;
-    window.scrollTo(0, 0);
-  });
+  }
+
+  // 初始按网址参数决定显示哪套；对外纯展示时隐藏「返回编辑」入口
+  if (isEdit) showStudio(); else showShare();
+  if (backBtn && !isEdit) backBtn.hidden = true;
+
+  document.getElementById("btn-share-open").addEventListener("click", showShare);
+  if (backBtn) backBtn.addEventListener("click", showStudio);
   document.getElementById("btn-copy-link").addEventListener("click", function () {
-    var url = location.href.split("?")[0];
-    copyText(url);
+    var publicUrl = location.origin + location.pathname;
+    copyText(publicUrl);
     alert("链接已复制，发给别人打开就是纯展示主页。");
   });
 })();

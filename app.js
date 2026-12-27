@@ -10,20 +10,20 @@
 
   // 主题预设（后续美化包可继续往里加）
   var THEMES = [
-    { id: "light",  name: "暖米白", bg: "#f2efe9", card: "#faf7f2", field: "#e9e4db", cardText: "#23211d", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.92)" },
-    { id: "blue",   name: "雾蓝",   bg: "#c3d6e8", card: "#e6eef5", field: "#d8e4ef", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
-    { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", field: "#3a3a3c", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", bar: "rgba(255,255,255,0.16)" },
-    { id: "white",  name: "纯白",   bg: "#ffffff", card: "#f2f3f5", field: "#e8eaee", cardText: "#1c1d20", btn: "#007aff", btnText: "#ffffff", bar: "rgba(20,20,20,0.08)" },
-    { id: "black",  name: "纯黑",   bg: "#000000", card: "#1c1c1e", field: "#2c2c2e", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", bar: "rgba(255,255,255,0.16)" },
-    { id: "sunset", name: "落日橙", thumb: "linear-gradient(160deg,#ffd23f 0%,#ff8a3d 100%)", bg: "#ffb020", card: "#ffc95e", field: "#ffe1a8", cardText: "#3a2600", btn: "#ffffff", btnText: "#ff8a3d", bar: "rgba(255,255,255,0.92)" },
-    { id: "ocean",  name: "深海蓝", thumb: "linear-gradient(160deg,#1e3a8a 0%,#38bdf8 100%)", bg: "#2b4d9e", card: "#3a5dae", field: "#4a6fb5", cardText: "#ffffff", btn: "#ffffff", btnText: "#1e3a8a", bar: "rgba(255,255,255,0.85)" },
-    { id: "sky",    name: "晴空蓝", bg: "#dbe9f6", card: "#eef4fb", field: "#d6e6f5", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
-    { id: "mint",   name: "薄荷绿", bg: "#dff0e6", card: "#eef7f1", field: "#d3ecdc", cardText: "#1f3a28", btn: "#2ea866", btnText: "#ffffff", bar: "rgba(255,255,255,0.92)" },
-    { id: "coral",  name: "珊瑚红", thumb: "linear-gradient(160deg,#ff9a62 0%,#f2607a 100%)", bg: "#ff9a70", card: "#ffab85", field: "#ffc2b0", cardText: "#4a1f16", btn: "#ffffff", btnText: "#f2607a", bar: "rgba(255,255,255,0.92)" },
-    { id: "minty",  name: "青粉",   thumb: "linear-gradient(160deg,#b8ecec 0%,#f3d9e6 100%)", bg: "#d7f2f1", card: "#e6f4f2", field: "#e8f0f2", cardText: "#1f3a3a", btn: "#2eb8b8", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
-    { id: "stone",  name: "暖灰",   bg: "#e7e4df", card: "#f2f0ec", field: "#ddd8d0", cardText: "#2a2823", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
-    { id: "lilac",  name: "紫粉",   thumb: "linear-gradient(160deg,#c9a7e8 0%,#e8b7d6 100%)", bg: "#d8bde8", card: "#e2cdea", field: "#ecd9ec", cardText: "#331f3a", btn: "#ffffff", btnText: "#8a4fb0", bar: "rgba(255,255,255,0.92)" },
-    { id: "teal",   name: "青碧",   thumb: "linear-gradient(160deg,#38c6d9 0%,#2ea8c4 100%)", bg: "#4ec3d4", card: "#63ccda", field: "#7fd2de", cardText: "#062a30", btn: "#ffffff", btnText: "#1f8aa0", bar: "rgba(255,255,255,0.9)" },
+    { id: "light",  name: "暖米白", scope: "both", bg: "#f2efe9", card: "#faf7f2", field: "#e9e4db", cardText: "#23211d", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.92)" },
+    { id: "blue",   name: "雾蓝",   scope: "both", bg: "#c3d6e8", card: "#e6eef5", field: "#d8e4ef", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
+    { id: "ink",    name: "深灰",   scope: "both", bg: "#16181b", card: "#2c2c2e", field: "#3a3a3c", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", bar: "rgba(255,255,255,0.16)" },
+    { id: "sky",    name: "晴空蓝", scope: "both", bg: "#dbe9f6", card: "#eef4fb", field: "#d6e6f5", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
+    { id: "minty",  name: "青粉",   scope: "both", thumb: "linear-gradient(160deg,#b8ecec 0%,#f3d9e6 100%)", bg: "#d7f2f1", card: "#e6f4f2", field: "#e8f0f2", cardText: "#1f3a3a", btn: "#2eb8b8", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
+    { id: "stone",  name: "暖灰",   scope: "both", bg: "#e7e4df", card: "#f2f0ec", field: "#ddd8d0", cardText: "#2a2823", btn: "#007aff", btnText: "#ffffff", bar: "rgba(255,255,255,0.9)" },
+    { id: "white",  name: "纯白",   scope: "site", bg: "#ffffff", card: "#f2f3f5", field: "#e8eaee", cardText: "#1c1d20", btn: "#007aff", btnText: "#ffffff", bar: "rgba(20,20,20,0.08)" },
+    { id: "black",  name: "纯黑",   scope: "site", bg: "#000000", card: "#1c1c1e", field: "#2c2c2e", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", bar: "rgba(255,255,255,0.16)" },
+    { id: "sunset", name: "落日橙", scope: "site", thumb: "linear-gradient(160deg,#ffd23f 0%,#ff8a3d 100%)", bg: "#ffb020", card: "#ffc95e", field: "#ffe1a8", cardText: "#3a2600", btn: "#ffffff", btnText: "#ff8a3d", bar: "rgba(255,255,255,0.92)" },
+    { id: "ocean",  name: "深海蓝", scope: "site", thumb: "linear-gradient(160deg,#1e3a8a 0%,#38bdf8 100%)", bg: "#2b4d9e", card: "#3a5dae", field: "#4a6fb5", cardText: "#ffffff", btn: "#ffffff", btnText: "#1e3a8a", bar: "rgba(255,255,255,0.85)" },
+    { id: "mint",   name: "薄荷绿", scope: "site", bg: "#dff0e6", card: "#eef7f1", field: "#d3ecdc", cardText: "#1f3a28", btn: "#2ea866", btnText: "#ffffff", bar: "rgba(255,255,255,0.92)" },
+    { id: "coral",  name: "珊瑚红", scope: "site", thumb: "linear-gradient(160deg,#ff9a62 0%,#f2607a 100%)", bg: "#ff9a70", card: "#ffab85", field: "#ffc2b0", cardText: "#4a1f16", btn: "#ffffff", btnText: "#f2607a", bar: "rgba(255,255,255,0.92)" },
+    { id: "lilac",  name: "紫粉",   scope: "site", thumb: "linear-gradient(160deg,#c9a7e8 0%,#e8b7d6 100%)", bg: "#d8bde8", card: "#e2cdea", field: "#ecd9ec", cardText: "#331f3a", btn: "#ffffff", btnText: "#8a4fb0", bar: "rgba(255,255,255,0.92)" },
+    { id: "teal",   name: "青碧",   scope: "site", thumb: "linear-gradient(160deg,#38c6d9 0%,#2ea8c4 100%)", bg: "#4ec3d4", card: "#63ccda", field: "#7fd2de", cardText: "#062a30", btn: "#ffffff", btnText: "#1f8aa0", bar: "rgba(255,255,255,0.9)" },
   ];
 
   function loadState() {
@@ -69,10 +69,16 @@
   if (!state.themeStudio) state.themeStudio = Object.assign(defaultTheme(), legacyTheme);
   if (!state.themeSite) state.themeSite = Object.assign(defaultTheme(), legacyTheme);
   // 内置预设的颜色以最新预设为准，校正旧草稿里存下的旧色；自定义(custom)不动
-  [state.themeStudio, state.themeSite].forEach(function (th) {
+  [state.themeStudio, state.themeSite].forEach(function (th, i) {
     var p = THEMES.find(function (x) { return x.id === th.preset; });
+    // 后台皮肤不提供仅主页模板，旧草稿若命中则回退深灰
+    if (i === 0 && p && p.scope === "site") {
+      th.preset = "ink";
+      p = THEMES.find(function (x) { return x.id === "ink"; });
+    }
     if (p) { th.bg = p.bg; th.bgGrad = p.thumb || ""; th.card = p.card; th.field = p.field; th.cardText = p.cardText; th.btn = p.btn; th.btnText = p.btnText; }
   });
+  saveState();
   // 旧草稿/旧配置里没有 type 的块，统一按链接处理
   state.links.forEach(function (b) {
     if (!b.type) b.type = "link";
@@ -300,31 +306,39 @@
     tab.addEventListener("click", function () {
       skinTarget = tab.getAttribute("data-target");
       syncSkinTabs();
+      renderThemeGrid();
       applyTheme();
     });
   });
   syncSkinTabs();
 
-  THEMES.forEach(function (t) {
-    var chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "theme-chip";
-    chip.dataset.id = t.id;
-    chip.title = t.name;
-    chip.style.background = t.thumb || t.bg;
-    var barColor = t.bar || "rgba(255,255,255,0.85)";
-    chip.innerHTML =
-      '<div class="bar"></div><div class="bar short"></div><div class="bar"></div>';
-    chip.querySelectorAll(".bar").forEach(function (b) { b.style.background = barColor; });
-    chip.addEventListener("click", function () {
-      var th = currentTheme();
-      th.preset = t.id;
-      th.bg = t.bg; th.bgGrad = t.thumb || ""; th.card = t.card; th.field = t.field; th.cardText = t.cardText;
-      th.btn = t.btn; th.btnText = t.btnText;
-      saveState(); applyTheme(); refreshSkins(); renderPreview();
+  function visibleThemes() {
+    return THEMES.filter(function (t) { return skinTarget === "studio" ? t.scope !== "site" : true; });
+  }
+  function renderThemeGrid() {
+    themeGrid.innerHTML = "";
+    visibleThemes().forEach(function (t) {
+      var chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "theme-chip";
+      chip.dataset.id = t.id;
+      chip.title = t.name;
+      chip.style.background = t.thumb || t.bg;
+      var barColor = t.bar || "rgba(255,255,255,0.85)";
+      chip.innerHTML =
+        '<div class="bar"></div><div class="bar short"></div><div class="bar"></div>';
+      chip.querySelectorAll(".bar").forEach(function (b) { b.style.background = barColor; });
+      chip.addEventListener("click", function () {
+        var th = currentTheme();
+        th.preset = t.id;
+        th.bg = t.bg; th.bgGrad = t.thumb || ""; th.card = t.card; th.field = t.field; th.cardText = t.cardText;
+        th.btn = t.btn; th.btnText = t.btnText;
+        saveState(); applyTheme(); refreshSkins(); renderPreview();
+      });
+      themeGrid.appendChild(chip);
     });
-    themeGrid.appendChild(chip);
-  });
+  }
+  renderThemeGrid();
 
   function bindColor(colorEl, hexEl, key) {
     colorEl.addEventListener("input", function () {

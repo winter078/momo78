@@ -89,6 +89,8 @@
   var edName = document.getElementById("ed-name");
   var edBio = document.getElementById("ed-bio");
   var edAvatar = document.getElementById("ed-avatar");
+  var edAvatarFile = document.getElementById("ed-avatar-file");
+  var edAvatarClear = document.getElementById("ed-avatar-clear");
   var linkList = document.getElementById("link-list");
   var searchInput = document.getElementById("block-search");
   var searchQuery = "";
@@ -114,6 +116,56 @@
   edBio.addEventListener("input", function () {
     state.profile.bio = edBio.value; saveState(); renderPreview();
   });
+
+  // 头像更换：点头像选本地图，压缩裁成正方形后存草稿
+  if (edAvatar) edAvatar.addEventListener("click", function () { edAvatarFile.click(); });
+  if (edAvatarFile) edAvatarFile.addEventListener("change", function () {
+    var f = edAvatarFile.files && edAvatarFile.files[0];
+    if (!f) return;
+    fileToAvatarDataUrl(f, function (dataUrl) {
+      state.profile.avatar = dataUrl;
+      saveState(); renderPreview();
+    });
+    edAvatarFile.value = "";
+  });
+  if (edAvatarClear) edAvatarClear.addEventListener("click", function () {
+    state.profile.avatar = "";
+    saveState(); renderPreview();
+  });
+
+  function fileToAvatarDataUrl(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var size = 200;
+        var canvas = document.createElement("canvas");
+        canvas.width = size; canvas.height = size;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f7f8fa";
+        ctx.fillRect(0, 0, size, size);
+        var scale = Math.max(size / img.width, size / img.height);
+        var sw = size / scale, sh = size / scale;
+        var sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size);
+        cb(canvas.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = function () { alert("图片读取失败，换一张试试。"); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function fillAvatar(el, avatar, name) {
+    el.innerHTML = "";
+    if (avatar) {
+      var img = document.createElement("img");
+      img.src = avatar;
+      el.appendChild(img);
+    } else {
+      el.textContent = (name || "?").trim().charAt(0).toUpperCase();
+    }
+  }
 
   if (searchInput) {
     searchInput.addEventListener("input", function () {
@@ -736,15 +788,9 @@
     pvBio.textContent = state.profile.bio || "";
     pvBio.style.display = state.profile.bio ? "" : "none";
 
-    if (state.profile.avatar) {
-      pvAvatar.innerHTML = "";
-      var img = document.createElement("img");
-      img.src = state.profile.avatar;
-      pvAvatar.appendChild(img);
-    } else {
-      pvAvatar.textContent = (state.profile.name || "?").trim().charAt(0).toUpperCase();
-    }
-    edAvatar.textContent = (state.profile.name || "?").trim().charAt(0).toUpperCase();
+    fillAvatar(pvAvatar, state.profile.avatar, state.profile.name);
+    fillAvatar(edAvatar, state.profile.avatar, state.profile.name);
+    if (edAvatarClear) edAvatarClear.hidden = !state.profile.avatar;
 
     var links = state.links.filter(function (l) { return l.enabled; });
     pvLinks.innerHTML = "";
@@ -757,14 +803,7 @@
     svName.textContent = state.profile.name || "未命名";
     svBio.textContent = state.profile.bio || "";
     svBio.style.display = state.profile.bio ? "" : "none";
-    if (state.profile.avatar) {
-      svAvatar.innerHTML = "";
-      var img2 = document.createElement("img");
-      img2.src = state.profile.avatar;
-      svAvatar.appendChild(img2);
-    } else {
-      svAvatar.textContent = (state.profile.name || "?").trim().charAt(0).toUpperCase();
-    }
+    fillAvatar(svAvatar, state.profile.avatar, state.profile.name);
     svLinks.innerHTML = "";
     if (!links.length) {
       svLinks.innerHTML = '<div class="empty">还没有启用的入口</div>';

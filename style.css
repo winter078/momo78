@@ -457,8 +457,19 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 }
 .block-group { display: flex; flex-direction: column; gap: 12px; }
 
-/* 收起态：只保留第一张卡，后面的卡片直接隐藏，不叠层、不留尾巴，和电脑后台列表观感一致 */
-#site-skin-host .block-group.closed .link-card:nth-child(n+2) { display: none; }
+/* 收起态：第一张完整，后面收成两层很薄的窄边叠在下方，形成一叠卡片的底部厚度；
+   后卡高度固定不随内容撑高，避免长备注把后卡撑高露出空壳 */
+#site-skin-host .block-group.closed { gap: 0; }
+#site-skin-host .block-group.closed .link-card { position: relative; }
+#site-skin-host .block-group.closed .link-card:nth-child(1) { z-index: 3; }
+#site-skin-host .block-group.closed .link-card:nth-child(n+2) {
+  height: 10px; padding: 0; overflow: hidden;
+  background: var(--site-bg-surface); box-shadow: none;
+}
+#site-skin-host .block-group.closed .link-card:nth-child(n+2) > * { display: none; }
+#site-skin-host .block-group.closed .link-card:nth-child(2) { margin-top: -4px; transform: translate(5px, 0); z-index: 2; }
+#site-skin-host .block-group.closed .link-card:nth-child(3) { margin-top: -4px; transform: translate(10px, 0); z-index: 1; }
+#site-skin-host .block-group.closed .link-card:nth-child(n+4) { display: none; }
 
 /* 组标题：纯文字行 + 展开/收起箭头，不套卡片圆角背景 */
 .block-heading {

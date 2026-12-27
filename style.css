@@ -160,6 +160,20 @@ body {
   border: 1px solid var(--border); flex-shrink: 0;
 }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
+button.avatar { padding: 0; font: inherit; cursor: pointer; }
+button.avatar:active { opacity: 0.88; }
+button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
+.avatar-edit { position: relative; flex-shrink: 0; }
+.avatar-edit-badge {
+  position: absolute; right: -3px; bottom: -3px;
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--field);
+  color: var(--text-primary); font-size: 12px; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.avatar-edit-badge:active { opacity: 0.8; }
+.avatar-edit-badge[hidden] { display: none !important; }
+.studio .avatar-edit-badge { background: var(--studio-field); color: var(--studio-text-primary); }
 .profile-row-main { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 
 /* 输入框：浅灰填充块，无外框 */

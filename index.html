@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon.svg" />
 
-  <link rel="stylesheet" href="style.css?v=20261227k" />
+  <link rel="stylesheet" href="style.css?v=20261227l" />
 </head>
 <body>
 
@@ -50,6 +50,13 @@
       <section class="action-row" data-panel="panel-make">
         <button class="primary-btn" type="button" id="btn-add-link">＋ 添加链接</button>
         <button class="ghost-btn" type="button" id="btn-add-module">＋ 添加模块</button>
+      </section>
+
+      <section class="search-row" data-panel="panel-make">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="field" id="block-search" type="text" placeholder="搜索标题、网址、简介…" />
+        </div>
       </section>
 
       <section class="panel" id="link-list" aria-live="polite" data-panel="panel-make"></section>
@@ -168,7 +175,23 @@
     </div>
   </div>
 
+  <!-- 导入查重确认浮层 -->
+  <div class="module-modal" id="dedupe-modal" hidden>
+    <div class="module-modal-panel">
+      <div class="module-modal-head">
+        <span class="module-modal-title">发现重复条目</span>
+      </div>
+      <p class="dedupe-hint">下面这些条目和现有清单重复，要怎么处理？</p>
+      <div class="dedupe-list" id="dedupe-list"></div>
+      <div class="dedupe-actions">
+        <button class="ghost-btn" type="button" id="dedupe-cancel">取消导入</button>
+        <button class="ghost-btn" type="button" id="dedupe-rename">改名追加</button>
+        <button class="primary-btn" type="button" id="dedupe-overwrite">覆盖重复项</button>
+      </div>
+    </div>
+  </div>
+
   <script src="config.js"></script>
-  <script src="app.js?v=20261227k"></script>
+  <script src="app.js?v=20261227l"></script>
 </body>
 </html>

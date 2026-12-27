@@ -50,6 +50,7 @@
         group: l.group || "",
         pin: !!l.pin,
         text: l.text || "",
+        image: l.image || "",
         enabled: l.enabled !== false,
       };
     }),
@@ -69,6 +70,8 @@
     { type: "divider", icon: "┊",  name: "分割线",     desc: "两组之间一条分隔线" },
     { type: "text",    icon: "Aa", name: "文本块",     desc: "一段介绍文字，不跳转" },
     { type: "copy",    icon: "⧉",  name: "可复制文本", desc: "微信号/邮箱/手机号，点一下复制" },
+    { type: "banner",  icon: "🖼", name: "横幅图",     desc: "顶部一张封面横幅图" },
+    { type: "qrcode",  icon: "▦",  name: "二维码",     desc: "把主页或指定链接生成扫码二维码" },
   ];
 
   function makeBlock(type) {
@@ -78,6 +81,8 @@
     if (type === "divider") return base;
     if (type === "text")    return Object.assign(base, { text: "一段介绍文字" });
     if (type === "copy")    return Object.assign(base, { title: "微信号", text: "" });
+    if (type === "banner")  return Object.assign(base, { image: "", text: "" });
+    if (type === "qrcode")  return Object.assign(base, { title: "扫码访问", text: "" });
     return base;
   }
 
@@ -149,6 +154,29 @@
         var sx = (img.width - sw) / 2, sy = (img.height - sh) / 2;
         ctx.drawImage(img, sx, sy, sw, sh, 0, 0, size, size);
         cb(canvas.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = function () { alert("图片读取失败，换一张试试。"); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function fileToBannerDataUrl(file, cb) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var maxW = 800;
+        var scale = Math.min(1, maxW / img.width);
+        var w = Math.round(img.width * scale);
+        var h = Math.round(img.height * scale);
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        var ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f7f8fa";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL("image/jpeg", 0.82));
       };
       img.onerror = function () { alert("图片读取失败，换一张试试。"); };
       img.src = reader.result;
@@ -318,7 +346,7 @@
       return {
         type: l.type || "link",
         title: l.title || "", url: l.url || "", desc: l.desc || "", remark: l.remark || "", icon: l.icon || "",
-        group: l.group || "", pin: !!l.pin, text: l.text || "",
+        group: l.group || "", pin: !!l.pin, text: l.text || "", image: l.image || "",
         defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
       };
     });
@@ -357,7 +385,7 @@
     return {
       type: l.type || "link",
       title: l.title || "", url: l.url || "", desc: l.desc || "", remark: l.remark || "", icon: l.icon || "",
-      group: l.group || "", pin: !!l.pin, text: l.text || "",
+      group: l.group || "", pin: !!l.pin, text: l.text || "", image: l.image || "",
       defaultCollapsed: !!l.defaultCollapsed, enabled: l.enabled !== false,
     };
   }
@@ -567,6 +595,12 @@
       if (block.type === "link") {
         tools.appendChild(toolBtn("↗", "访问", function () { if (block.url) window.open(block.url, "_blank"); }));
         tools.appendChild(toolBtn("⧉", "复制链接", function () { copyText(block.url); }));
+        var pinBtn = toolBtn("📌", block.pin ? "取消置顶" : "置顶", function () {
+          block.pin = !block.pin;
+          saveState(); renderEditor(); renderPreview();
+        });
+        if (block.pin) pinBtn.classList.add("tool-active");
+        tools.appendChild(pinBtn);
         tools.appendChild(toolBtn("＋", "添加说明或备注", function () {
           block._menuOpen = !block._menuOpen;
           renderEditor();
@@ -678,6 +712,62 @@
       note.className = "block-type-note";
       note.textContent = "分割线";
       fields.appendChild(note);
+    } else if (block.type === "qrcode") {
+      var qrTitle = document.createElement("input");
+      qrTitle.className = "field title";
+      qrTitle.type = "text";
+      qrTitle.value = block.title || "";
+      qrTitle.placeholder = "说明文字（如：扫码访问主页）";
+      qrTitle.addEventListener("input", function () { block.title = qrTitle.value; saveState(); renderPreview(); });
+      fields.appendChild(qrTitle);
+
+      var qrUrl = document.createElement("input");
+      qrUrl.className = "field";
+      qrUrl.type = "text";
+      qrUrl.value = block.text || "";
+      qrUrl.placeholder = "扫码跳转的链接（留空 = 当前主页）";
+      qrUrl.addEventListener("input", function () { block.text = qrUrl.value; saveState(); renderPreview(); });
+      fields.appendChild(qrUrl);
+    } else if (block.type === "banner") {
+      var bannerFile = document.createElement("input");
+      bannerFile.type = "file";
+      bannerFile.accept = "image/*";
+      bannerFile.hidden = true;
+      var bannerRow = document.createElement("div");
+      bannerRow.className = "banner-edit-row";
+      var bannerBtn = document.createElement("button");
+      bannerBtn.type = "button";
+      bannerBtn.className = "ghost-btn banner-upload-btn";
+      bannerBtn.textContent = block.image ? "更换横幅图" : "上传横幅图";
+      var bannerClear = document.createElement("button");
+      bannerClear.type = "button";
+      bannerClear.className = "ghost-btn";
+      bannerClear.textContent = "移除";
+      bannerClear.hidden = !block.image;
+      bannerBtn.addEventListener("click", function () { bannerFile.click(); });
+      bannerClear.addEventListener("click", function () {
+        block.image = ""; saveState(); renderEditor(); renderPreview();
+      });
+      bannerFile.addEventListener("change", function () {
+        var f = bannerFile.files && bannerFile.files[0];
+        if (!f) return;
+        fileToBannerDataUrl(f, function (dataUrl) {
+          block.image = dataUrl; saveState(); renderEditor(); renderPreview();
+        });
+        bannerFile.value = "";
+      });
+      bannerRow.appendChild(bannerBtn);
+      bannerRow.appendChild(bannerClear);
+      fields.appendChild(bannerRow);
+      fields.appendChild(bannerFile);
+
+      var bannerText = document.createElement("input");
+      bannerText.className = "field";
+      bannerText.type = "text";
+      bannerText.value = block.text || "";
+      bannerText.placeholder = "横幅上的文字（可选）";
+      bannerText.addEventListener("input", function () { block.text = bannerText.value; saveState(); renderPreview(); });
+      fields.appendChild(bannerText);
     } else {
       // link（默认）
       titleInput = document.createElement("input");
@@ -694,6 +784,15 @@
       urlInput.addEventListener("input", function () { block.url = urlInput.value; saveState(); renderPreview(); });
       fields.appendChild(titleInput);
       fields.appendChild(urlInput);
+
+      // 自定义图标（emoji，可选）；留空则用标题首字
+      var iconInput = document.createElement("input");
+      iconInput.className = "field icon-field";
+      iconInput.type = "text";
+      iconInput.value = block.icon || "";
+      iconInput.placeholder = "图标（emoji，可选，如 🎵）";
+      iconInput.addEventListener("input", function () { block.icon = iconInput.value; saveState(); renderPreview(); });
+      fields.appendChild(iconInput);
 
       // 说明简介（按需展开，已填过则保留）
       if (block.showDesc || block.desc) {
@@ -740,6 +839,11 @@
   function copyText(text) {
     if (!text) return;
     if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+  }
+
+  // 置顶项排在最前，保持其余原有相对顺序
+  function pinnedFirst(blocks) {
+    return blocks.slice().sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); });
   }
 
   // ---------- 皮肤套用到 DOM：后台一套、主页一套 ----------
@@ -792,7 +896,7 @@
     fillAvatar(edAvatar, state.profile.avatar, state.profile.name);
     if (edAvatarClear) edAvatarClear.hidden = !state.profile.avatar;
 
-    var links = state.links.filter(function (l) { return l.enabled; });
+    var links = pinnedFirst(state.links.filter(function (l) { return l.enabled; }));
     pvLinks.innerHTML = "";
     if (!links.length) {
       pvLinks.innerHTML = '<div class="empty">还没有启用的入口</div>';
@@ -833,6 +937,8 @@
     if (block.type === "divider") return buildDivider();
     if (block.type === "text") return buildText(block);
     if (block.type === "copy") return buildCopy(block);
+    if (block.type === "banner") return buildBanner(block);
+    if (block.type === "qrcode") return buildQrcode(block);
     return buildLink(block);
   }
 
@@ -901,6 +1007,58 @@
     icon.textContent = "⧉";
     c.appendChild(icon);
     return c;
+  }
+
+  function homeUrl() {
+    return location.href.split("?")[0].split("#")[0];
+  }
+
+  function buildQrcode(block) {
+    var box = document.createElement("div");
+    box.className = "block-qrcode";
+    var target = (block.text || "").trim() || homeUrl();
+    if (block.title) {
+      var label = document.createElement("div");
+      label.className = "block-qrcode-label";
+      label.textContent = block.title;
+      box.appendChild(label);
+    }
+    var img = document.createElement("img");
+    img.className = "block-qrcode-img";
+    img.alt = "扫码二维码";
+    try {
+      if (typeof qrcode === "function") {
+        var qr = qrcode(0, "M");
+        qr.addData(target);
+        qr.make();
+        img.src = qr.createDataURL(4, 8);
+      }
+    } catch (e) { img.alt = "二维码生成失败"; }
+    box.appendChild(img);
+    return box;
+  }
+
+  function buildBanner(block) {
+    var box = document.createElement("div");
+    box.className = "block-banner";
+    if (block.image) {
+      var img = document.createElement("img");
+      img.src = block.image;
+      img.className = "block-banner-img";
+      box.appendChild(img);
+    } else {
+      var ph = document.createElement("div");
+      ph.className = "block-banner-placeholder";
+      ph.textContent = "横幅图";
+      box.appendChild(ph);
+    }
+    if (block.text) {
+      var cap = document.createElement("div");
+      cap.className = "block-banner-text";
+      cap.textContent = block.text;
+      box.appendChild(cap);
+    }
+    return box;
   }
 
   function buildLink(link) {

@@ -523,7 +523,7 @@
       spacer.className = "spacer";
       tools.appendChild(spacer);
 
-      tools.appendChild(toolBtn("＋", "复制卡片", function () {
+      tools.appendChild(toolBtn("⧉", "复制卡片", function () {
         state.links.splice(i + 1, 0, Object.assign({}, block));
         saveState(); renderEditor(); renderPreview();
       }));

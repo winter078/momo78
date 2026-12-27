@@ -645,9 +645,9 @@
 
       // 说明简介（按需展开，已填过则保留）
       if (block.showDesc || block.desc) {
-        var descInput = document.createElement("input");
+        var descInput = document.createElement("textarea");
         descInput.className = "field";
-        descInput.type = "text";
+        descInput.rows = 3;
         descInput.value = block.desc || "";
         descInput.placeholder = "说明简介（显示在标题下方）";
         descInput.addEventListener("input", function () { block.desc = descInput.value; saveState(); renderPreview(); });
@@ -655,9 +655,9 @@
       }
       // 备注（按需展开，已填过则保留）
       if (block.showRemark || block.remark) {
-        var remarkInput = document.createElement("input");
+        var remarkInput = document.createElement("textarea");
         remarkInput.className = "field";
-        remarkInput.type = "text";
+        remarkInput.rows = 2;
         remarkInput.value = block.remark || "";
         remarkInput.placeholder = "备注（次要补充信息）";
         remarkInput.addEventListener("input", function () { block.remark = remarkInput.value; saveState(); renderPreview(); });

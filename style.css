@@ -410,9 +410,10 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
   border-radius: 999px; box-shadow: var(--shadow);
   padding: 12px 18px; color: var(--site-text-primary);
 }
-.block-heading-title { font-size: 15px; font-weight: 600; }
+.block-heading-title { font-size: 15px; font-weight: 600; line-height: 1; }
 .block-heading-chevron {
-  color: var(--site-text-primary); opacity: 0.6; font-size: 17px;
+  color: var(--site-text-primary); opacity: 0.6;
+  font-size: 15px; line-height: 1; align-self: center;
 }
 
 /* 后台：组标题的收起开关与提示 */

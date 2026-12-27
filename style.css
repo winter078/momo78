@@ -487,6 +487,15 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
   color: var(--site-text-primary); opacity: 0.6;
   font-size: 15px; line-height: 1; align-self: center;
 }
+/* 一级分类名：不可折叠，字号更大、更重 */
+.block-heading.is-parent {
+  cursor: default; padding: 14px 6px 8px;
+  -webkit-appearance: none; appearance: none;
+}
+.block-heading.is-parent .block-heading-title {
+  font-size: 17px; font-weight: 700; letter-spacing: 0.2px;
+}
+.block-heading.is-parent:disabled { color: var(--site-text-primary); opacity: 1; }
 
 /* 后台：组标题的收起开关与提示 */
 .heading-collapse-row {

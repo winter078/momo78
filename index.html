@@ -22,9 +22,17 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
 
-  <link rel="stylesheet" href="style.css?v=20261227bp" />
+  <link rel="stylesheet" href="style.css?v=20261228sp" />
 </head>
 <body>
+
+  <!-- 开屏启动页：满屏白兔，加载完平滑淡出，超时兜底自动撤掉 -->
+  <div id="mz-splash" aria-hidden="true">
+    <img class="mz-splash-bg" src="assets/splash.png?v=20261228sp" alt="" />
+    <div class="mz-splash-shade"></div>
+    <div class="mz-splash-brand">百宝箱</div>
+    <div class="mz-splash-bar"><div class="mz-splash-fill"></div></div>
+  </div>
 
   <!-- 主页皮肤宿主：预览与对外分享页的颜色都挂在这一层 -->
   <div id="site-skin-host"></div>
@@ -210,7 +218,24 @@
 
   <script src="config.js?v=20261228sta"></script>
   <script src="assets/qrcode.js"></script>
-  <script src="app.js?v=20261227bp"></script>
-  <script src="version-watch.js?v=20261227bp"></script>
+  <script src="app.js?v=20261228sp"></script>
+  <script src="version-watch.js?v=20261228sp"></script>
+  <script>
+  (function () {
+    var el = document.getElementById('mz-splash');
+    if (!el) return;
+    var done = false;
+    function close() {
+      if (done) return; done = true;
+      el.classList.add('mz-splash-out');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 350);
+    }
+    function schedule() { setTimeout(close, 450); }
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule);
+    // 兜底：脚本异常也不卡死在启动页
+    setTimeout(close, 2600);
+  })();
+  </script>
 </body>
 </html>

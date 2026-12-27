@@ -264,11 +264,11 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 .theme-chip.active { outline: 2px solid var(--btn-bg); outline-offset: 2px; }
 .theme-chip .bar { height: 14px; border-radius: 8px; }
 .theme-chip .bar.short { width: 72%; }
-/* 主页预览模板卡：小手机骨架 */
-.theme-chip.phone { height: 150px; border-radius: 20px; padding: 12px 10px; gap: 8px; align-items: center; }
-.theme-chip.phone .avatar { width: 20px; height: 20px; border-radius: 50%; opacity: .9; flex-shrink: 0; }
-.theme-chip.phone .bar { height: 9px; border-radius: 6px; width: 100%; }
-.theme-chip.phone .bar.title { width: 52%; height: 8px; opacity: .8; }
+/* 主页预览模板卡：小手机缩略骨架（类名勿与手机外壳 .phone 冲突） */
+.theme-chip.thumb { height: 150px; border-radius: 20px; padding: 12px 10px; gap: 8px; align-items: center; }
+.theme-chip.thumb .avatar { width: 20px; height: 20px; border-radius: 50%; opacity: .9; flex-shrink: 0; }
+.theme-chip.thumb .bar { height: 9px; border-radius: 6px; width: 100%; }
+.theme-chip.thumb .bar.title { width: 52%; height: 8px; opacity: .8; }
 
 .theme-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
 .custom-hint { margin: 2px 0 14px; font-size: 13px; color: var(--text-secondary); }

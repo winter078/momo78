@@ -90,7 +90,7 @@ body {
 }
 .studio .editor, .studio .preview { background: transparent; }
 .studio .topnav { background: transparent; }
-.studio .preview { background: var(--studio-bg-surface); border-left: 1px solid var(--border); }
+.studio .preview { background: var(--studio-bg-base); border-left: 1px solid var(--border); }
 
 /* 顶部导航 */
 .topnav {

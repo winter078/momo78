@@ -904,7 +904,7 @@
     var links = pinnedFirst(state.links.filter(function (l) { return l.enabled; }));
     pvLinks.innerHTML = "";
     if (!links.length) {
-      pvLinks.innerHTML = '<div class="empty">还没有启用的入口</div>';
+      pvLinks.innerHTML = '<div class="empty"><span></span><span></span><span></span></div>';
     } else {
       renderBlocks(pvLinks, links);
     }
@@ -915,7 +915,7 @@
     fillAvatar(svAvatar, state.profile.avatar, state.profile.name);
     svLinks.innerHTML = "";
     if (!links.length) {
-      svLinks.innerHTML = '<div class="empty">还没有启用的入口</div>';
+      svLinks.innerHTML = '<div class="empty"><span></span><span></span><span></span></div>';
     } else {
       renderBlocks(svLinks, links);
     }

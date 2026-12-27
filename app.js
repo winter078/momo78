@@ -308,14 +308,20 @@
       var handle = document.createElement("span");
       handle.className = "drag-handle";
       handle.textContent = "⠿";
-      handle.draggable = true;
-      handle.addEventListener("dragstart", function (e) {
+
+      // 整张卡片都可拖拽；点在输入框/按钮/开关上时不触发，避免影响编辑
+      card.draggable = true;
+      card.addEventListener("dragstart", function (e) {
+        if (e.target.closest && e.target.closest("input,textarea,button,label,.switch")) {
+          e.preventDefault();
+          return;
+        }
         dragIndex = i;
         card.classList.add("dragging");
         e.dataTransfer.effectAllowed = "move";
         e.dataTransfer.setData("text/plain", String(i));
       });
-      handle.addEventListener("dragend", function () {
+      card.addEventListener("dragend", function () {
         card.classList.remove("dragging");
       });
       card.addEventListener("dragover", function (e) {

@@ -362,11 +362,8 @@
     if (t.btnText) document.documentElement.style.setProperty("--btn-text", t.btnText);
   }
   function applySiteTheme() {
-    // 主页预览 + 对外分享页走 --site- 前缀，独立成一套
+    // 主页预览 + 对外分享页走 --site- 前缀，独立成一套；只作用于手机预览与分享页，不改后台外边边
     setThemeVars(siteSkinHost, state.themeSite, "--site-");
-    // body 在宿主之外（左右留白边），也要跟随主页底色，避免残留后台/深色框
-    document.documentElement.style.setProperty("--site-bg-base", state.themeSite.bg || "#16181b");
-    document.documentElement.style.setProperty("--site-text-primary", state.themeSite.cardText || "#f2f2f4");
   }
 
   // 改动皮肤后实时重套到对应区域

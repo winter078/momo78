@@ -45,8 +45,8 @@ html, body { min-height: 100%; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
     "Helvetica Neue", "Microsoft YaHei", sans-serif;
-  background: var(--site-bg-base);
-  color: var(--site-text-primary);
+  background: var(--studio-bg-base);
+  color: var(--studio-text-primary);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
 }

@@ -81,10 +81,10 @@ body {
 /* ============ 编辑台：左右分栏 ============ */
 .studio {
   display: grid;
-  grid-template-columns: minmax(360px, 520px) minmax(300px, 380px);
+  grid-template-columns: minmax(360px, 580px) minmax(320px, 420px);
   justify-content: space-between;
-  gap: 40px;
-  max-width: 1240px;
+  gap: 36px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: max(20px, env(safe-area-inset-top)) 24px 40px;
   min-height: 100vh;
@@ -287,7 +287,7 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 .preview { display: flex; justify-content: center; position: sticky; top: 24px; }
 
 .phone {
-  width: 360px; max-width: 100%;
+  width: 390px; max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 44px;
@@ -306,7 +306,7 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 .profile { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
 .profile .avatar { width: 84px; height: 84px; font-size: 32px; }
 .profile-name { font-size: 26px; font-weight: 700; letter-spacing: 0.2px; }
-.profile-bio { font-size: 15px; color: var(--text-secondary); max-width: 280px; white-space: pre-wrap; line-height: 1.5; }
+.profile-bio { font-size: 15px; color: var(--text-secondary); max-width: 320px; white-space: pre-wrap; line-height: 1.5; }
 
 /* 链接列表 */
 .links { display: flex; flex-direction: column; gap: 16px; }

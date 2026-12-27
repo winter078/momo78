@@ -10,10 +10,9 @@
 
   // 主题预设（后续美化包可继续往里加）
   var THEMES = [
-    { id: "dark",   name: "纯黑",   bg: "#000000", card: "#1c1c1e", cardText: "#f2f2f4" },
-    { id: "light",  name: "浅色",   bg: "#f2f3f7", card: "#ffffff", cardText: "#111214" },
-    { id: "blue",   name: "雾蓝",   bg: "#9dbddb", card: "#ffffff", cardText: "#1c2a3a" },
-    { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", cardText: "#f2f2f4" },
+    { id: "light",  name: "浅色",   bg: "#f2f3f7", card: "#ffffff", cardText: "#111214", btn: "#007aff", btnText: "#ffffff" },
+    { id: "blue",   name: "雾蓝",   bg: "#9dbddb", card: "#ffffff", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff" },
+    { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff" },
   ];
 
   function loadState() {
@@ -32,7 +31,7 @@
       bio: cfg.profile?.bio || "",
       avatar: cfg.profile?.avatar || "",
     },
-    theme: Object.assign({ bg: "", card: "", cardText: "", preset: "dark" }, cfg.theme || {}),
+    theme: Object.assign({ bg: "#16181b", card: "#2c2c2e", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff", preset: "ink" }, cfg.theme || {}),
     links: (Array.isArray(cfg.links) ? cfg.links : []).map(function (l) {
       return {
         title: l.title || "",
@@ -99,9 +98,13 @@
   var optBg = document.getElementById("opt-bg");
   var optCard = document.getElementById("opt-card");
   var optCardText = document.getElementById("opt-card-text");
+  var optBtn = document.getElementById("opt-btn");
+  var optBtnText = document.getElementById("opt-btn-text");
   var optBgHex = document.getElementById("opt-bg-hex");
   var optCardHex = document.getElementById("opt-card-hex");
   var optCardTextHex = document.getElementById("opt-card-text-hex");
+  var optBtnHex = document.getElementById("opt-btn-hex");
+  var optBtnTextHex = document.getElementById("opt-btn-text-hex");
 
   THEMES.forEach(function (t) {
     var chip = document.createElement("button");
@@ -113,6 +116,7 @@
     chip.addEventListener("click", function () {
       state.theme.preset = t.id;
       state.theme.bg = t.bg; state.theme.card = t.card; state.theme.cardText = t.cardText;
+      state.theme.btn = t.btn; state.theme.btnText = t.btnText;
       saveState(); applyTheme(); renderEditor(); renderPreview();
     });
     themeGrid.appendChild(chip);
@@ -131,15 +135,21 @@
   bindColor(optBg, optBgHex, "bg");
   bindColor(optCard, optCardHex, "card");
   bindColor(optCardText, optCardTextHex, "cardText");
+  bindColor(optBtn, optBtnHex, "btn");
+  bindColor(optBtnText, optBtnTextHex, "btnText");
 
   function applyTheme() {
     var t = state.theme;
     if (t.bg) document.documentElement.style.setProperty("--bg-base", t.bg);
     if (t.card) document.documentElement.style.setProperty("--bg-surface", t.card);
     if (t.cardText) document.documentElement.style.setProperty("--text-primary", t.cardText);
-    optBg.value = t.bg || "#000000"; optBgHex.value = t.bg || "#000000";
-    optCard.value = t.card || "#1c1c1e"; optCardHex.value = t.card || "#1c1c1e";
+    if (t.btn) document.documentElement.style.setProperty("--btn-bg", t.btn);
+    if (t.btnText) document.documentElement.style.setProperty("--btn-text", t.btnText);
+    optBg.value = t.bg || "#16181b"; optBgHex.value = t.bg || "#16181b";
+    optCard.value = t.card || "#2c2c2e"; optCardHex.value = t.card || "#2c2c2e";
     optCardText.value = t.cardText || "#f2f2f4"; optCardTextHex.value = t.cardText || "#f2f2f4";
+    optBtn.value = t.btn || "#0a84ff"; optBtnHex.value = t.btn || "#0a84ff";
+    optBtnText.value = t.btnText || "#ffffff"; optBtnTextHex.value = t.btnText || "#ffffff";
   }
 
   // ---------- 导出 / 导入 ----------

@@ -10,7 +10,7 @@
 
   // 主题预设（后续美化包可继续往里加）
   var THEMES = [
-    { id: "light",  name: "浅色",   bg: "#eceef1", card: "#f7f8fa", field: "#e2e5ea", cardText: "#1c1d20", btn: "#007aff", btnText: "#ffffff" },
+    { id: "light",  name: "浅色",   bg: "#f2efe9", card: "#faf7f2", field: "#e9e4db", cardText: "#23211d", btn: "#007aff", btnText: "#ffffff" },
     { id: "blue",   name: "雾蓝",   bg: "#c3d6e8", card: "#e6eef5", field: "#d8e4ef", cardText: "#1c2a3a", btn: "#007aff", btnText: "#ffffff" },
     { id: "ink",    name: "深灰",   bg: "#16181b", card: "#2c2c2e", field: "#3a3a3c", cardText: "#f2f2f4", btn: "#0a84ff", btnText: "#ffffff" },
   ];

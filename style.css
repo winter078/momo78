@@ -457,19 +457,20 @@ textarea.field { resize: vertical; min-height: 72px; line-height: 1.5; }
 }
 .block-group { display: flex; flex-direction: column; gap: 12px; }
 
-/* 收起态：第一张完整，后面收成两层很薄的窄边叠在下方，形成一叠卡片的底部厚度；
-   后卡高度固定不随内容撑高，避免长备注把后卡撑高露出空壳；
-   窄条上去掉主卡的边框和大圆角，避免错位后两条亮边显厚显脏；错位收窄、底色用跟随皮肤的一档色差 */
+/* 收起态：第一张完整显示，后面的卡片保留完整卡片外观被主卡压住，
+   只在右缘和底部露出两层卡片角，形成一叠卡片的叠压感；
+   后卡内容全部隐藏、固定高度避免被长备注撑高露空壳；底色用跟随皮肤的一档色差 */
 #site-skin-host .block-group.closed { gap: 0; }
 #site-skin-host .block-group.closed .link-card { position: relative; }
 #site-skin-host .block-group.closed .link-card:nth-child(1) { z-index: 3; }
 #site-skin-host .block-group.closed .link-card:nth-child(n+2) {
-  height: 7px; padding: 0; overflow: hidden;
-  background: var(--site-field); border: none; border-radius: 10px; box-shadow: none;
+  height: 76px; padding: 0; overflow: hidden;
+  background: var(--site-field); border: 1px solid var(--border);
+  border-radius: 18px; box-shadow: none;
 }
 #site-skin-host .block-group.closed .link-card:nth-child(n+2) > * { display: none; }
-#site-skin-host .block-group.closed .link-card:nth-child(2) { margin-top: -3px; transform: translate(3px, 0); z-index: 2; }
-#site-skin-host .block-group.closed .link-card:nth-child(3) { margin-top: -3px; transform: translate(6px, 0); z-index: 1; }
+#site-skin-host .block-group.closed .link-card:nth-child(2) { margin-top: -71px; transform: translate(4px, 0); z-index: 2; }
+#site-skin-host .block-group.closed .link-card:nth-child(3) { margin-top: -71px; transform: translate(8px, 0); z-index: 1; }
 #site-skin-host .block-group.closed .link-card:nth-child(n+4) { display: none; }
 
 /* 组标题：纯文字行 + 展开/收起箭头，不套卡片圆角背景 */

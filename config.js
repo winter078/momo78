@@ -19,6 +19,17 @@ window.SITE_CONFIG = {
     avatar: "assets/avatar.jpg",
   },
 
+  theme: {
+    preset: "blue",
+    bg: "#c3d6e8",
+    card: "#e6eef5",
+    field: "#d8e4ef",
+    cardText: "#1c2a3a",
+    btn: "#007aff",
+    btnText: "#ffffff",
+    bar: "rgba(255,255,255,0.9)"
+  },
+
   links: [
     { type: "heading", title: "我的", level: "parent", defaultCollapsed: false },
     { type: "link", title: "酒馆", desc: "SillyTavern", url: "http://43.163.26.98:8000/" },

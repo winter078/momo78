@@ -3,31 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#16181b" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="小手机·满屏" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="theme-color" content="#16181b" />
 <link rel="manifest" href="./manifest.json" />
 <title>小手机 · 满屏</title>
 <style>
-  html, body { margin: 0; padding: 0; height: 100%; background: #16181b; overflow: hidden; }
-  #app { position: fixed; left: 0; top: 0; width: 100%; height: 100%; border: 0; background: #16181b; }
+  html { height: 100%; background: #f4f3f7; }
+  body { margin: 0; padding: 0; min-height: calc(100% + 47px); background: #f4f3f7; }
+  #app { position: fixed; left: 0; top: 0; width: 100%; height: 100%; border: 0; background: #f4f3f7; }
+  #tail { height: 47px; }
   #hud { position: fixed; left: 8px; bottom: 8px; z-index: 99; padding: 4px 7px; border-radius: 7px;
          background: rgba(0,0,0,.72); color: #fff; font: 11px/1.3 -apple-system, sans-serif; pointer-events: none; }
 </style>
 </head>
 <body>
-<iframe id="app" src="https://momo-phone.pages.dev/phone.html?embed=1"></iframe>
+<iframe id="app" src="https://momo-phone.pages.dev/phone-test.html?inner=18"></iframe>
+<div id="tail"></div>
 <div id="hud">…</div>
 <script>
 (function () {
   function paint() {
     try {
+      var d = document.documentElement;
       var ih = Math.round(window.innerHeight);
       var vv = window.visualViewport ? Math.round(window.visualViewport.height) : -1;
       var scr = (window.screen && window.screen.height) || 0;
-      document.getElementById('hud').textContent = 'ih ' + ih + ' vv ' + vv + ' scr ' + scr;
+      document.getElementById('hud').textContent =
+        'ih ' + ih + ' vv ' + vv + ' scr ' + scr + ' doc ' + Math.round(d.scrollHeight);
       var f = document.getElementById('app');
       if (f) f.style.height = ih + 'px';
       window.scrollTo(0, 0);
@@ -37,6 +42,7 @@
   document.addEventListener('DOMContentLoaded', function () { paint(); setTimeout(paint, 150); setTimeout(paint, 700); });
   window.addEventListener('load', function () { setTimeout(paint, 250); setTimeout(paint, 1000); });
   window.addEventListener('resize', function () { setTimeout(paint, 80); });
+  window.addEventListener('scroll', function () { window.scrollTo(0, 0); }, { passive: true });
 })();
 </script>
 </body>

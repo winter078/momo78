@@ -89,6 +89,7 @@ window.SITE_CONFIG = {
     { type: "link", title: "STA1N",       url: "https://sta1n.ai/sign-up?aff=cGX7" },
     { type: "link", title: "月栖",        url: "https://api.yueqiai.top/" },
     { type: "link", title: "语渡",        url: "https://yuduapi.pro/sign-up?aff=5u78" },
+    { type: "link", title: "悦API",       url: "https://ybird.top/sign-up?aff=URqS" },
 
     { type: "heading", title: "小手机", level: "parent", defaultCollapsed: false },
 

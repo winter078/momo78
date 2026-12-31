@@ -50,7 +50,7 @@ window.SITE_CONFIG = {
     { type: "link", title: "糖果铺",      url: "https://supercandy.love/sign-up?aff=WrRy" },
     { type: "link", title: "夹心栈",      url: "https://jiaxinzhan.cc/sign-up?aff=0en5" },
     { type: "link", title: "菠萝",        url: "https://mjj.boluoapi.cn/register?aff=SYvx" },
-    { type: "link", title: "初雪",        url: "https://thefirstsnow.net/sign-up?", desc: "没开注册" },
+    { type: "link", title: "初雪",        url: "https://thefirstsnow.net/sign-up?aff=1592" },
     { type: "link", title: "一枝春",      url: "https://yizhichun.online/register?aff=5LJGNSLNPZV4" },
     { type: "link", title: "织云",        url: "https://zhiyunapi.cc/register?aff=vhkq" },
     { type: "link", title: "Passion",    url: "https://api.passionapi.com/register?aff=5RCAGYQT334V" },
@@ -102,6 +102,7 @@ window.SITE_CONFIG = {
     { type: "link", title: "语渡",        url: "https://yuduapi.pro/sign-up?aff=5u78" },
     { type: "link", title: "悦API",       url: "https://ybird.top/sign-up?aff=URqS" },
     { type: "link", title: "聚萌岛",       url: "https://jucute.online/sign-up?aff=VDDz" },
+    { type: "link", title: "培养皿",       url: "https://peiyangmin.xyz/sign-up?aff=8LPGAAXNNYWW" },
 
     { type: "heading", title: "小手机", level: "parent", defaultCollapsed: false },
 

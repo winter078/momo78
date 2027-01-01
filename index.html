@@ -26,13 +26,13 @@
   <link rel="icon" type="image/png" href="assets/icon-192.png" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
 
-  <link rel="stylesheet" href="style.css?v=20261228yj" />
+  <link rel="stylesheet" href="style.css?v=20261228yk" />
 </head>
 <body>
 
   <!-- 开屏启动页：满屏白兔，加载完平滑淡出，超时兜底自动撤掉 -->
   <div id="mz-splash" aria-hidden="true">
-    <img class="mz-splash-bg" src="assets/splash.png?v=20261228yj" alt="" />
+    <img class="mz-splash-bg" src="assets/splash.png?v=20261228yk" alt="" />
     <div class="mz-splash-shade"></div>
     <div class="mz-splash-brand">百宝箱</div>
     <div class="mz-splash-bar"><div class="mz-splash-fill"></div></div>
@@ -50,6 +50,7 @@
       <div class="topnav-tabs" role="tablist">
         <button class="tab active" data-panel="panel-make" type="button">制作</button>
         <button class="tab" data-panel="panel-appearance" type="button">外观</button>
+        <button class="tab" data-panel="panel-vault" type="button">密钥</button>
         <button class="tab" data-panel="panel-data" type="button">数据</button>
         <button class="tab" data-panel="panel-me" type="button">我的</button>
       </div>
@@ -133,6 +134,32 @@
             <input class="field color-hex" id="opt-btn-text-hex" type="text" />
           </div>
         </div>
+      </section>
+
+      <!-- 密钥面板：只存本机，不进仓库 -->
+      <section class="panel" id="panel-vault" data-panel="panel-vault" hidden>
+        <h3 class="panel-title">我的地址与 Key</h3>
+        <p class="panel-hint">只存在这台设备的浏览器里，不进仓库，别人打开你的链接看不到。</p>
+        <div class="vault-stats" id="vault-stats"></div>
+
+        <div class="vault-batch">
+          <label class="field-label" for="vault-batch-text">批量粘贴</label>
+          <textarea class="field" id="vault-batch-text" rows="4" placeholder="一行一个站：站名 | API 地址 | key&#10;例：回声 | https://echoapi.net/v1 | sk-xxxx"></textarea>
+          <div class="vault-hint">用 <b>|</b> 分隔；只填地址或只填 key 也行，空着的不会覆盖已有内容。key 要放多把，就在同一格里用换行。</div>
+          <div class="vault-tools">
+            <button class="ghost-btn" type="button" id="btn-vault-batch">解析导入</button>
+            <button class="ghost-btn" type="button" id="btn-vault-export">导出备份</button>
+            <button class="ghost-btn" type="button" id="btn-vault-import">导入备份</button>
+            <input type="file" id="vault-import-file" accept=".json" hidden />
+          </div>
+        </div>
+
+        <div class="search-box vault-filter-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input class="field" id="vault-filter" type="text" placeholder="搜站名…" />
+        </div>
+
+        <div class="vault-list" id="vault-list" aria-live="polite"></div>
       </section>
 
       <!-- 数据面板 -->
@@ -220,10 +247,28 @@
     </div>
   </div>
 
-  <script src="config.js?v=20261228yj"></script>
+  <!-- 站点速查浮层：地址与 Key，点一下就复制 -->
+  <div class="vault-sheet" id="vault-sheet" hidden>
+    <div class="vault-panel" role="dialog" aria-modal="true">
+      <div class="vault-head">
+        <div class="vault-head-main">
+          <div class="vault-title" id="vault-title"></div>
+          <div class="vault-sub" id="vault-sub"></div>
+        </div>
+        <button class="vault-close" type="button" id="vault-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="vault-rows" id="vault-rows"></div>
+      <div class="vault-actions">
+        <button class="vault-btn ghost" type="button" id="vault-edit" hidden>去后台改</button>
+        <button class="vault-btn primary" type="button" id="vault-visit">打开官网</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js?v=20261228yk"></script>
   <script src="assets/qrcode.js"></script>
-  <script src="app.js?v=20261228yj"></script>
-  <script src="version-watch.js?v=20261228yj"></script>
+  <script src="app.js?v=20261228yk"></script>
+  <script src="version-watch.js?v=20261228yk"></script>
   <script>
   (function () {
     var el = document.getElementById('mz-splash');

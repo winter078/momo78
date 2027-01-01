@@ -5,7 +5,7 @@
 (function () {
   // 当前打开版本；与根目录 build.txt（线上发布版本）比对。
   // 发版时三处一起递增：本文件 MINE_BUILD、build.txt、index.html 里的 ?v= 串。
-  var MINE_BUILD = 'ye';
+  var MINE_BUILD = 'yf';
   var mine = MINE_BUILD;
   var shown = false;
   var box = null;

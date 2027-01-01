@@ -98,7 +98,7 @@ window.SITE_CONFIG = {
     { type: "link", title: "一枝春",      url: "https://yizhichun.online/register?aff=5LJGNSLNPZV4" },
     { type: "link", title: "初雪",        url: "https://thefirstsnow.net/sign-up?aff=1592" },
     { type: "link", title: "菠萝",        url: "https://mjj.boluoapi.cn/register?aff=SYvx" },
-    { type: "link", title: "夹心栈",      url: "https://jiaxinzhan.cc/sign-up?aff=0en5" },
+    { type: "link", title: "夹心栈",      url: "https://jiaxinzhan.cc/sign-up?aff=0en5", remark: "有签到" },
     { type: "link", title: "糖果铺",      url: "https://supercandy.love/sign-up?aff=WrRy" },
     { type: "link", title: "吾爱",        url: "https://api.wuai.pet/register?aff=dVVM" },
     { type: "link", title: "呆呆鸟",      url: "https://www.daibird.com/catalog" },

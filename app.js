@@ -8,7 +8,7 @@
   var cfg = window.SITE_CONFIG || { profile: {}, links: [] };
   var STORAGE_KEY = "momo78-state-v1";
   // 草稿结构版本号：升级后旧草稿自动失效，回退到 config.js 正式清单，避免旧空草稿压住新配置
-  var STATE_VERSION = 14;
+  var STATE_VERSION = 15;
 
   // 主题预设（后续美化包可继续往里加）
   var THEMES = [

@@ -38,6 +38,7 @@ window.SITE_CONFIG = {
 
     { type: "heading", title: "中转站官网直达链接", defaultCollapsed: false },
 
+    { type: "link", title: "回声", url: "https://echoapi.net/sign-up?aff=orNw" },
     { type: "link", title: "幸运熊", url: "http://luckybear-ai.com/sign-up?aff=OQHO" },
     { type: "link", title: "启明星", url: "https://cn.qimingx.net/sign-up?aff=fMyo" },
     { type: "link", title: "十二月", url: "https://shieryue.org/sign-up?aff=VTVP" },

@@ -38,6 +38,8 @@ window.SITE_CONFIG = {
 
     { type: "heading", title: "中转站官网直达链接", defaultCollapsed: false },
 
+    { type: "link", title: "piu酱", url: "https://piu.cafe/sign-up?aff=WUpr" },
+    { type: "link", title: "派大喵", remark: "有签到", url: "https://linkaiapi.site/sign-up?aff=t5uC" },
     { type: "link", title: "大米饭", url: "https://damifan.xyz/sign-up?aff=JsJ8" },
     { type: "link", title: "回声", url: "https://echoapi.net/sign-up?aff=orNw" },
     { type: "link", title: "幸运熊", url: "http://luckybear-ai.com/sign-up?aff=OQHO" },

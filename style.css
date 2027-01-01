@@ -350,6 +350,99 @@ button.avatar:focus-visible { outline: 2px solid var(--btn-bg); outline-offset: 
 .link-remark { font-size: 12px; color: var(--text-muted); white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.4; margin-top: 2px; }
 .link-arrow { color: var(--text-muted); font-size: 20px; }
 
+/* ---------- 密钥库：卡片标题旁的小标记（只存本机，不进仓库） ---------- */
+.link-title-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.link-title-row .link-title { flex: 0 1 auto; min-width: 0; }
+.link-vault-badge {
+  flex-shrink: 0; font-size: 10.5px; font-weight: 700; letter-spacing: 0.2px;
+  padding: 2px 6px; border-radius: 7px; line-height: 1.2;
+  background: var(--site-field); color: var(--site-btn-bg);
+}
+
+/* ---------- 站点速查浮层 ---------- */
+.vault-sheet {
+  position: fixed; inset: 0; z-index: 70;
+  background: rgba(8, 14, 22, 0.44);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 14px;
+}
+.vault-sheet[hidden] { display: none !important; }
+.vault-panel {
+  width: 100%; max-width: 430px; max-height: 86vh; overflow-y: auto;
+  background: var(--site-bg-surface); color: var(--site-text-primary);
+  border: 1px solid var(--border); border-radius: 22px;
+  padding: 16px 16px 14px;
+  display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 18px 50px rgba(6, 20, 40, 0.28);
+}
+.vault-head { display: flex; align-items: flex-start; gap: 10px; }
+.vault-head-main { flex: 1; min-width: 0; }
+.vault-title { font-size: 18px; font-weight: 700; }
+.vault-sub { font-size: 12.5px; opacity: 0.62; margin-top: 3px; white-space: pre-wrap; }
+.vault-close {
+  flex-shrink: 0; width: 30px; height: 30px; border: none; cursor: pointer;
+  border-radius: 10px; background: var(--site-field); color: var(--site-text-primary);
+  font-size: 13px; line-height: 1;
+}
+.vault-rows { display: flex; flex-direction: column; gap: 10px; }
+.vault-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--site-field); border-radius: 14px; padding: 10px 12px;
+}
+.vault-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.vault-row-label { font-size: 11.5px; opacity: 0.6; }
+.vault-row-value { font-size: 13.5px; font-weight: 600; line-height: 1.4; word-break: break-all; }
+.vault-row-value.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; letter-spacing: 0.2px; }
+.vault-copy {
+  flex-shrink: 0; border: none; cursor: pointer; font: inherit;
+  font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 10px;
+  background: var(--site-btn-bg); color: var(--site-btn-text);
+}
+.vault-copy.done { opacity: 0.72; }
+.vault-actions { display: flex; gap: 10px; padding-top: 2px; }
+.vault-btn {
+  flex: 1; border: none; cursor: pointer; font: inherit;
+  font-size: 14px; font-weight: 600; padding: 13px; border-radius: 14px;
+}
+.vault-btn.primary { background: var(--site-btn-bg); color: var(--site-btn-text); }
+.vault-btn.ghost { background: var(--site-field); color: var(--site-text-primary); }
+.vault-empty {
+  font-size: 13px; color: var(--text-muted); line-height: 1.6;
+  padding: 12px 14px; border-radius: 14px; background: var(--site-field);
+}
+
+/* ---------- 后台「密钥」面板 ---------- */
+.vault-stats { font-size: 13px; color: var(--text-secondary); padding: 2px 2px 12px; }
+.vault-batch {
+  display: flex; flex-direction: column; gap: 10px;
+  padding: 14px; margin-bottom: 14px;
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+.vault-hint { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+.vault-hint b { color: var(--text-secondary); }
+.vault-tools { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.vault-tools .ghost-btn {
+  padding: 10px 6px; font-size: 13px; text-align: center;
+  background: var(--studio-field); color: var(--studio-text-primary);
+  border: 1px solid var(--border);
+}
+.vault-filter-box { margin-bottom: 12px; }
+.vault-list { display: flex; flex-direction: column; gap: 10px; }
+.vault-item {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--bg-surface); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 11px 12px;
+}
+.vault-item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.vault-item-name { font-size: 14.5px; font-weight: 600; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vault-item-state {
+  flex-shrink: 0; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 7px;
+  background: var(--field); color: var(--text-muted);
+}
+.vault-item-state.on { color: var(--btn-bg); }
+.vault-input { font-size: 13px; padding: 9px 11px; }
+textarea.vault-input { min-height: 46px; }
+
 /* 链接卡片：按需添加字段菜单 */
 .field-add-menu { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 .field-add-item {

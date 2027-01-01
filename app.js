@@ -275,6 +275,8 @@
       document.querySelectorAll(".editor [data-panel]").forEach(function (el) {
         el.hidden = el.getAttribute("data-panel") !== target;
       });
+      // 切到密钥页时重建列表，保证和最新卡片对得上
+      if (target === "panel-vault") renderVaultList();
     });
   });
 
@@ -883,6 +885,355 @@
     if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
   }
 
+  /* ============================================================
+   * 密钥库：自己的 API 地址与 Key，只存本机 localStorage。
+   * 刻意不进 config.js、不进仓库、不进导出配置——公开 Pages 上谁都看得到配置文件。
+   * ============================================================ */
+  var VAULT_KEY = "momo78-vault-v1";
+
+  function vaultId(title) { return String(title || "").trim().toLowerCase(); }
+
+  function loadVault() {
+    try {
+      var raw = localStorage.getItem(VAULT_KEY);
+      var obj = raw ? JSON.parse(raw) : null;
+      return obj && typeof obj === "object" ? obj : {};
+    } catch (e) { return {}; }
+  }
+  var vault = loadVault();
+
+  function saveVault() {
+    try { localStorage.setItem(VAULT_KEY, JSON.stringify(vault)); } catch (e) {}
+  }
+
+  // 有内容的记录才算已填，空壳不显示标记
+  function vaultOf(title) {
+    var id = vaultId(title);
+    if (!id) return null;
+    var v = vault[id];
+    if (!v) return null;
+    if (!v.base && !v.key && !v.note) return null;
+    return v;
+  }
+
+  function keyLines(v) {
+    return String((v && v.key) || "").split(/\r?\n/)
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean);
+  }
+
+  var vaultSheet = document.getElementById("vault-sheet");
+  var vaultSheetTitle = document.getElementById("vault-title");
+  var vaultSheetSub = document.getElementById("vault-sub");
+  var vaultSheetRows = document.getElementById("vault-rows");
+  var vaultVisitBtn = document.getElementById("vault-visit");
+  var vaultEditBtn = document.getElementById("vault-edit");
+  var vaultStatsEl = document.getElementById("vault-stats");
+  var vaultListEl = document.getElementById("vault-list");
+  var vaultFilterInput = document.getElementById("vault-filter");
+  var vaultBatchText = document.getElementById("vault-batch-text");
+  var vaultImportFile = document.getElementById("vault-import-file");
+  var vaultLink = null;
+
+  function sheetRow(label, value, mono) {
+    var row = document.createElement("div");
+    row.className = "vault-row";
+    var main = document.createElement("div");
+    main.className = "vault-row-main";
+    var lb = document.createElement("div");
+    lb.className = "vault-row-label";
+    lb.textContent = label;
+    var val = document.createElement("div");
+    val.className = "vault-row-value" + (mono ? " mono" : "");
+    val.textContent = value;
+    main.appendChild(lb);
+    main.appendChild(val);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "vault-copy";
+    btn.textContent = "复制";
+    btn.addEventListener("click", function () {
+      copyText(value);
+      btn.textContent = "已复制";
+      btn.classList.add("done");
+      setTimeout(function () { btn.textContent = "复制"; btn.classList.remove("done"); }, 1200);
+    });
+    row.appendChild(main);
+    row.appendChild(btn);
+    return row;
+  }
+
+  function openVaultSheet(link) {
+    if (!vaultSheet) return;
+    vaultLink = link;
+    var v = vaultOf(link.title) || {};
+    vaultSheetTitle.textContent = link.title || "未命名";
+    var meta = [];
+    if (link.remark) meta.push(link.remark);
+    if (v.note) meta.push(v.note);
+    vaultSheetSub.textContent = meta.join(" · ");
+    vaultSheetSub.hidden = !meta.length;
+
+    vaultSheetRows.innerHTML = "";
+    if (link.url) vaultSheetRows.appendChild(sheetRow("注册 / 官网", link.url, true));
+    if (v.base) vaultSheetRows.appendChild(sheetRow("API 地址", v.base, true));
+    var keys = keyLines(v);
+    keys.forEach(function (k, i) {
+      vaultSheetRows.appendChild(sheetRow(keys.length > 1 ? "API Key " + (i + 1) : "API Key", k, true));
+    });
+    if (!link.url && !v.base && !keys.length) {
+      var empty = document.createElement("div");
+      empty.className = "vault-empty";
+      empty.textContent = "这个站还没填地址和 key。去后台「密钥」那一页补一下，填完这里就能直接复制。";
+      vaultSheetRows.appendChild(empty);
+    }
+    if (vaultVisitBtn) vaultVisitBtn.hidden = !link.url;
+    if (vaultEditBtn) vaultEditBtn.hidden = !!isShare;
+    vaultSheet.hidden = false;
+  }
+
+  function activateTab(panelId) {
+    var tab = document.querySelector('.topnav-tabs .tab[data-panel="' + panelId + '"]');
+    if (tab) tab.click();
+  }
+
+  function goVaultFor(title) {
+    if (isShare) showStudio();
+    activateTab("panel-vault");
+    if (vaultFilterInput) vaultFilterInput.value = title || "";
+    renderVaultList();
+    var first = vaultListEl && vaultListEl.firstElementChild;
+    if (first && first.scrollIntoView) first.scrollIntoView({ block: "center" });
+  }
+
+  if (vaultSheet) {
+    document.getElementById("vault-close").addEventListener("click", function () { vaultSheet.hidden = true; });
+    vaultSheet.addEventListener("click", function (e) { if (e.target === vaultSheet) vaultSheet.hidden = true; });
+    if (vaultVisitBtn) vaultVisitBtn.addEventListener("click", function () {
+      if (vaultLink && vaultLink.url) window.open(vaultLink.url, "_blank");
+    });
+    if (vaultEditBtn) vaultEditBtn.addEventListener("click", function () {
+      vaultSheet.hidden = true;
+      goVaultFor(vaultLink && vaultLink.title);
+    });
+  }
+
+  // ---------- 后台「密钥」面板 ----------
+  function linkBlocks() {
+    return state.links.filter(function (l) { return (l.type || "link") === "link"; });
+  }
+
+  function buildVaultItem(link) {
+    var id = vaultId(link.title);
+    var item = document.createElement("div");
+    item.className = "vault-item";
+
+    var head = document.createElement("div");
+    head.className = "vault-item-head";
+    var name = document.createElement("div");
+    name.className = "vault-item-name";
+    name.textContent = link.title || "未命名";
+    var stateChip = document.createElement("span");
+    stateChip.className = "vault-item-state";
+    head.appendChild(name);
+    head.appendChild(stateChip);
+    item.appendChild(head);
+
+    var rec = vault[id] || {};
+    var fields = [
+      { f: "base", ph: "API 地址，例：https://xxx.com/v1", area: false },
+      { f: "key", ph: "Key（多把就换行，一行一把）", area: true },
+      { f: "note", ph: "备注：余额 / 到期日 / 账号（可空）", area: false },
+    ];
+    var inputs = {};
+
+    function syncChip() {
+      var has = !!vaultOf(link.title);
+      stateChip.textContent = has ? "已填" : "空";
+      stateChip.classList.toggle("on", has);
+    }
+
+    fields.forEach(function (fd) {
+      var el;
+      if (fd.area) {
+        el = document.createElement("textarea");
+        el.rows = 2;
+      } else {
+        el = document.createElement("input");
+        el.type = "text";
+      }
+      el.className = "field vault-input";
+      el.placeholder = fd.ph;
+      el.value = rec[fd.f] || "";
+      el.addEventListener("input", function () {
+        var r = vault[id] || { title: link.title };
+        r.title = link.title;
+        r[fd.f] = el.value;
+        r.updated = Date.now();
+        vault[id] = r;
+        saveVault();
+        syncChip();
+      });
+      // 打完再刷主页，避免每敲一个字就重绘整页卡片
+      el.addEventListener("change", function () { renderPreview(); updateVaultStats(); });
+      el.addEventListener("blur", function () { renderPreview(); updateVaultStats(); });
+      inputs[fd.f] = el;
+      item.appendChild(el);
+    });
+    syncChip();
+    return item;
+  }
+
+  function updateVaultStats() {
+    if (!vaultStatsEl) return;
+    var links = linkBlocks();
+    var filled = links.filter(function (l) { return !!vaultOf(l.title); }).length;
+    var known = {};
+    links.forEach(function (l) { known[vaultId(l.title)] = 1; });
+    var orphan = Object.keys(vault).filter(function (id) {
+      if (known[id]) return false;
+      var v = vault[id];
+      return v && (v.base || v.key || v.note);
+    }).length;
+    vaultStatsEl.textContent = "已填 " + filled + " / 共 " + links.length + " 个链接" +
+      (orphan ? " · 另有 " + orphan + " 条对不上卡片的记录" : "");
+  }
+
+  function renderVaultList() {
+    if (!vaultListEl) return;
+    updateVaultStats();
+    var q = ((vaultFilterInput && vaultFilterInput.value) || "").trim().toLowerCase();
+    vaultListEl.innerHTML = "";
+    var show = linkBlocks().filter(function (l) {
+      return !q || String(l.title || "").toLowerCase().indexOf(q) >= 0;
+    });
+    if (!show.length) {
+      var none = document.createElement("div");
+      none.className = "vault-empty";
+      none.textContent = "没有匹配的链接。";
+      vaultListEl.appendChild(none);
+      return;
+    }
+    show.forEach(function (l) { vaultListEl.appendChild(buildVaultItem(l)); });
+  }
+
+  // 一行一条：站名 | 地址 | key（分隔符可以是 | ｜ 制表符或两个以上空格）
+  function parseBatch(text) {
+    var out = [];
+    String(text || "").split(/\r?\n/).forEach(function (line) {
+      var s = line.trim();
+      if (!s || s.charAt(0) === "#") return;
+      var parts = s.split(/\s*[|｜]\s*|\t+|\s{2,}/).filter(function (x) { return x !== ""; });
+      if (!parts.length) return;
+      var title = parts[0].trim();
+      var rest = parts.slice(1);
+      var base = "";
+      var key = "";
+      if (rest.length >= 2) {
+        base = rest[0];
+        key = rest.slice(1).join(" | ");
+      } else if (rest.length === 1) {
+        if (/^https?:\/\//i.test(rest[0]) || /\.[a-z]{2,}/i.test(rest[0])) base = rest[0];
+        else key = rest[0];
+      }
+      out.push({ title: title, base: base, key: key });
+    });
+    return out;
+  }
+
+  function downloadJson(filename, text) {
+    try {
+      var blob = new Blob([text], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 500);
+    } catch (e) {
+      copyText(text);
+      alert("浏览器不支持直接下载，备份内容已复制到剪贴板，粘贴到文本文件里存好。");
+    }
+  }
+
+  function stamp() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "-" + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  var btnVaultBatch = document.getElementById("btn-vault-batch");
+  if (btnVaultBatch) btnVaultBatch.addEventListener("click", function () {
+    var parsed = parseBatch(vaultBatchText && vaultBatchText.value);
+    if (!parsed.length) {
+      alert("没认出内容。格式是：站名 | 地址 | key，一行一个站。");
+      return;
+    }
+    var n = 0;
+    parsed.forEach(function (p) {
+      var id = vaultId(p.title);
+      if (!id) return;
+      var rec = vault[id] || { title: p.title };
+      rec.title = p.title;
+      if (p.base) rec.base = p.base;
+      if (p.key) rec.key = p.key;
+      rec.updated = Date.now();
+      vault[id] = rec;
+      n++;
+    });
+    saveVault();
+    renderVaultList();
+    renderPreview();
+    if (vaultBatchText) vaultBatchText.value = "";
+    alert("已导入 " + n + " 条，存在本机浏览器里。");
+  });
+
+  var btnVaultExport = document.getElementById("btn-vault-export");
+  if (btnVaultExport) btnVaultExport.addEventListener("click", function () {
+    var out = { kind: "momo78-vault", _v: 1, exportedAt: new Date().toISOString(), items: vault };
+    downloadJson("百宝箱密钥备份-" + stamp() + ".json", JSON.stringify(out, null, 2));
+  });
+
+  var btnVaultImport = document.getElementById("btn-vault-import");
+  if (btnVaultImport && vaultImportFile) {
+    btnVaultImport.addEventListener("click", function () { vaultImportFile.click(); });
+    vaultImportFile.addEventListener("change", function () {
+      var f = vaultImportFile.files[0];
+      if (!f) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        try {
+          var obj = JSON.parse(String(reader.result));
+          var items = (obj && obj.items) || obj;
+          var n = 0;
+          Object.keys(items || {}).forEach(function (id) {
+            var v = items[id];
+            if (!v || typeof v !== "object") return;
+            var rec = vault[id] || {};
+            if (v.title) rec.title = v.title;
+            if (v.base) rec.base = v.base;
+            if (v.key) rec.key = v.key;
+            if (v.note) rec.note = v.note;
+            rec.updated = Date.now();
+            vault[id] = rec;
+            n++;
+          });
+          saveVault();
+          renderVaultList();
+          renderPreview();
+          alert("已恢复 " + n + " 条记录。");
+        } catch (e) {
+          alert("这个文件读不出来，确认是「导出备份」存下的那份。");
+        }
+        vaultImportFile.value = "";
+      };
+      reader.readAsText(f);
+    });
+  }
+
+  if (vaultFilterInput) vaultFilterInput.addEventListener("input", renderVaultList);
+
   // 置顶项排在最前，保持其余原有相对顺序
   function pinnedFirst(blocks) {
     return blocks.slice().sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); });
@@ -927,6 +1278,8 @@
   function applySiteTheme() {
     // 主页预览 + 对外分享页走 --site- 前缀，独立成一套；只作用于手机预览与分享页，不改后台外边边
     setThemeVars(siteSkinHost, state.themeSite, "--site-");
+    // 同时镜像到根节点：速查浮层这类挂在 body 上的浮层不在 #site-skin-host 里，否则拿到默认深色
+    setThemeVars(document.documentElement, state.themeSite, "--site-");
   }
 
   // 改动皮肤后实时重套到对应区域
@@ -1115,11 +1468,20 @@
   }
 
   function buildLink(link) {
+    var v = vaultOf(link.title);
     var a = document.createElement("a");
     a.className = "link-card";
     a.href = link.url || "#";
     a.rel = "noopener noreferrer";
     if (link.url) a.target = "_blank";
+    // 存过地址/Key 的站：点卡片先看速查浮层（里面有「打开官网」），不直接跳走
+    if (v) {
+      a.classList.add("has-vault");
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        openVaultSheet(link);
+      });
+    }
 
     var icon = document.createElement("div");
     icon.className = "link-icon";
@@ -1127,10 +1489,19 @@
 
     var main = document.createElement("div");
     main.className = "link-main";
+    var titleRow = document.createElement("div");
+    titleRow.className = "link-title-row";
     var t = document.createElement("div");
     t.className = "link-title";
     t.textContent = link.title || "未命名";
-    main.appendChild(t);
+    titleRow.appendChild(t);
+    if (v) {
+      var badge = document.createElement("span");
+      badge.className = "link-vault-badge";
+      badge.textContent = "KEY";
+      titleRow.appendChild(badge);
+    }
+    main.appendChild(titleRow);
     if (link.desc) {
       var d = document.createElement("div");
       d.className = "link-desc";
@@ -1159,6 +1530,7 @@
   applyTheme();
   renderEditor();
   renderPreview();
+  renderVaultList();
 
   // ---------- 编辑视图 ⇄ 分享视图 切换 ----------
   // 默认进编辑台；带 ?share=1（或 #share）打开 = 对外纯展示主页

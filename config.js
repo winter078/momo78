@@ -63,7 +63,7 @@ window.SITE_CONFIG = {
     { type: "link", title: "爱站",        url: "https://loveapi.fun/" },
     { type: "link", title: "狸猫",        url: "https://limao-api.com/" },
     { type: "link", title: "即享",        url: "https://cn.jixiangai.xyz/" },
-    { type: "link", title: "艾莉丝",      url: "https://api.ailisi.uk/" },
+    { type: "link", title: "艾莉丝",      remark: "有签到", url: "https://api.ailisi.uk/" },
     { type: "link", title: "DVA",          url: "https://dva.mo.cn/" },
     { type: "link", title: "星期五",      url: "https://cn.fri5.top/" },
     { type: "link", title: "Youkies",     url: "https://newapi.youkies.space/dashboard" },

@@ -38,6 +38,9 @@ window.SITE_CONFIG = {
 
     { type: "heading", title: "中转站官网直达链接", defaultCollapsed: false },
 
+    { type: "link", title: "哈基米", url: "https://gemai.huchan.cn/sign-up?aff=zoR8gIoV" },
+    { type: "link", title: "six", url: "https://api.sixai.cc/sign-up?aff=MS5I" },
+    { type: "link", title: "忘忧", url: "https://wy.aiwangyou.cc/sign-up?aff=Vikq" },
     { type: "link", title: "piu酱", url: "https://piu.cafe/sign-up?aff=WUpr" },
     { type: "link", title: "派大喵", remark: "有签到", url: "https://linkaiapi.site/sign-up?aff=t5uC" },
     { type: "link", title: "大米饭", url: "https://damifan.xyz/sign-up?aff=JsJ8" },
